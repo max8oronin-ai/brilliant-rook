@@ -1,0 +1,11 @@
+node_modules
+server/node_modules
+.expo
+.claude
+assets
+scripts
+*.db
+*.db-*
+.secret
+server/.secret
+server/smoke-test.mjs
