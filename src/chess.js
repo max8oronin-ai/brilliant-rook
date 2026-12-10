@@ -511,9 +511,9 @@ export function variantBotMove(s, engineMove) {
   return safe.sort((a, b) => score(b) - score(a))[0];
 }
 
-// „Zgrzyt”: nielegalny ruch, który i tak przechodzi. Dwa rodzaje:
+// „Rex Bluff”: nielegalny ruch, który i tak przechodzi. Dwa rodzaje:
 //  • skok — wieża/goniec/hetman przelatuje przez inne bierki, a figura (nie skoczek) skacze jak skoczek;
-//  • zjadanie własnej bierki — figura „bije” swoją bierkę (to osłabia Zgrzyt, jak w filmikach).
+//  • zjadanie własnej bierki — figura „bije” swoją bierkę (to osłabia Rexa, jak w filmikach).
 // Bez promocji i bez dalekich teleportów. Nie bije króla, nie zostawia własnego króla pod szachem,
 // pionki się nie ruszają (poza zjedzeniem swojej bierki po skosie do przodu).
 // Ruchy mają flagę illegal (analiza i oceny je przepuszczają). Zwraca { jumps, own }: [{ m, score }].

@@ -8,14 +8,15 @@ import { createAudioPlayer } from 'expo-audio';
 import CLIPS from './voiceClips';
 import { COACHES, openingLinesFor } from './coaches';
 
+// f = głos kobiecy, n = który z dostępnych głosów danej płci (żeby postacie brzmiały różnie).
 const VOICES = {
-  puchacz: { pitch: 1.05, rate: 1.1 },
-  kosmo: { pitch: 0.55, rate: 1.05 },
-  borzymir: { pitch: 0.9, rate: 0.95 },
-  blysk: { pitch: 1.0, rate: 1.2 },
-  kasjan: { pitch: 0.6, rate: 0.9 },
-  jezynka: { pitch: 1.75, rate: 1.05 },
-  zgrzyt: { pitch: 1.2, rate: 1.15 },
+  puchacz: { pitch: 1, rate: 1.05, n: 0 },
+  kosmo: { pitch: 1.1, rate: 1.05, n: 1 },
+  borzymir: { pitch: 0.7, rate: 0.9, n: 1 },
+  blysk: { pitch: 1.05, rate: 1.25, f: true, n: 0 },
+  kasjan: { pitch: 0.8, rate: 0.88, n: 2 },
+  jezynka: { pitch: 0.95, rate: 0.92, f: true, n: 1 },
+  zgrzyt: { pitch: 1.1, rate: 1.15, n: 3 },
 };
 
 let enabled = true;
@@ -26,12 +27,12 @@ export const setVoiceEnabled = (on) => {
 
 const web = Platform.OS === 'web' && typeof window !== 'undefined' && 'speechSynthesis' in window;
 
-function englishVoice() {
-  const all = window.speechSynthesis.getVoices();
-  return all.find((v) => /^en/i.test(v.lang) && /male|david|mark|guy|ryan|daniel|george/i.test(v.name) && !/female/i.test(v.name))
-    || all.find((v) => /^en-(US|GB)/i.test(v.lang))
-    || all.find((v) => /^en/i.test(v.lang))
-    || null;
+const FEMALE = /female|zira|aria|jenny|hazel|susan|libby|sonia|michelle|\bana\b|emma|ava|samantha|karen|moira|tessa|catherine|linda|heera|natasha|clara/i;
+const MALE = /\bmale|david|mark|guy|ryan|daniel|george|james|christopher|eric|roger|steffan|brian|andrew|thomas|william|liam|fred|alex|richard|ravi/i;
+function englishVoice({ f, n = 0 }) {
+  const en = window.speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  const same = en.filter((v) => (f ? FEMALE.test(v.name) : MALE.test(v.name) && !FEMALE.test(v.name)));
+  return same.length ? same[n % same.length] : en[0] || null;
 }
 
 // Usuwa emotki i znaczki, których syntezator nie przeczyta sensownie.
@@ -116,7 +117,7 @@ export function speak(coachId, text) {
   const v = VOICES[coachId] || { pitch: 1, rate: 1 };
   const u = new window.SpeechSynthesisUtterance(t);
   u.lang = 'en-US';
-  const ev = englishVoice();
+  const ev = englishVoice(v);
   if (ev) u.voice = ev;
   u.pitch = v.pitch;
   u.rate = v.rate;

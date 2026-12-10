@@ -10,6 +10,8 @@ import { THEMES, UI } from './theme';
 import { COACHES } from './coaches';
 import { speak, canSpeak, clipCount, lineCount, isSilent } from './voice';
 import { LANGS } from './i18n';
+import { AccountBox } from './CloudGate';
+import { ENABLED as CLOUD } from './cloud';
 import { OPENINGS, DEFAULT_AUTO } from './openingSystems';
 
 import { TOP_PAD } from './native';
@@ -36,7 +38,7 @@ export default function Settings({ settings, onChange, onBack }) {
         <Text style={styles.label}>Język aplikacji</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {LANGS.map((l) => {
-            const on = (settings.lang || 'pl') === l.id;
+            const on = settings.lang === l.id;
             return (
               <Pressable key={l.id} onPress={() => set({ lang: l.id })} style={[styles.langChip, on && { borderColor: UI.accent, backgroundColor: UI.accentDark }]}>
                 <Text noTr style={styles.cardTitle}>{l.flag} {l.name}{on ? '  ✓' : ''}</Text>
@@ -134,9 +136,11 @@ export default function Settings({ settings, onChange, onBack }) {
           )}
         </View>
 
+        <AccountBox />
+
         <Text style={styles.label}>O grze</Text>
         <View style={styles.box}>
-          <Text style={styles.text}>Roszada jest darmowa i bez reklam. Postępy zapisują się tylko w tej przeglądarce.</Text>
+          <Text style={styles.text}>{CLOUD ? 'Roszada jest darmowa i bez reklam. Postępy zapisują się na Twoim koncie.' : 'Roszada jest darmowa i bez reklam. Postępy zapisują się tylko w tej przeglądarce.'}</Text>
           <Text style={styles.muted}>Silnik: Stockfish (GPL-3.0). Zadania i nazwy debiutów: Lichess (CC0). Gra na licencji GPL-3.0.</Text>
         </View>
       </View>

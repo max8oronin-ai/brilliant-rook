@@ -1,15 +1,15 @@
 # Roszada
 
-Darmowe szachy w przeglądarce: bez reklam, bez konta i bez instalowania.
+Darmowe szachy w przeglądarce: bez reklam i bez instalowania.
 
 ## Co jest w grze
 - Gra z komputerem (8 poziomów) i we dwóch na jednym urządzeniu, także w wariantach
-- Siedem postaci z własnym stylem, debiutami i komentarzami: Profesor Puchacz, Kosmo, Borzymir, Błysk, Kasjan, Jeżynka i Zgrzyt
+- Siedem postaci z własnym stylem, debiutami i komentarzami: Victor Hale, Cosmo Reyes, Gregor Stone, Nina Volt, Edmund Crane, Ivy Blackwood i Rex Bluff
 - Kampania, turniej, pojedynki postaci, osiągnięcia
 - Lekcje od zera, zadania, Puzzle Rush, zadanie dnia, trening debiutów, słynne partie
 - Analiza partii silnikiem Stockfish
 
-Wszystko liczy się w przeglądarce gracza. Postępy zapisują się tylko na jego urządzeniu.
+Wszystko liczy się w przeglądarce gracza. Postępy zapisują się na jego urządzeniu, a po włączeniu kont także w chmurze.
 
 ## Budowanie strony
 Potrzebny jest Node.js LTS.
@@ -30,10 +30,17 @@ Gotowa strona jest w folderze `site/`.
 
 ## Nagrania głosów
 1. Wrzuć pliki do `assets/voices/` pod nazwą `<postać>_<sytuacja>_<numer>.mp3`, np. `jezynka_greet_1.mp3`.
-   Postacie: `puchacz`, `kosmo`, `borzymir`, `blysk`, `kasjan`, `jezynka`, `zgrzyt`.
+   Postacie: `puchacz` (Victor Hale), `kosmo` (Cosmo Reyes), `borzymir` (Gregor Stone), `blysk` (Nina Volt), `kasjan` (Edmund Crane), `jezynka` (Ivy Blackwood), `zgrzyt` (Rex Bluff).
 2. Uruchom `node scripts/make-voices.mjs`. Skrypt utworzy też listy kwestii do nagrania.
 
 Postać bez nagrań mówi syntezatorem przeglądarki. Do publicznej wersji dodawaj tylko własne głosy albo takie, na które masz zgodę.
+
+## Konta graczy (kod z e-maila)
+Logowanie jest wyłączone, dopóki `src/cloudConfig.js` jest pusty. Żeby je włączyć:
+1. Utwórz projekt w [Supabase](https://supabase.com) i uruchom `supabase/setup.sql` w SQL Editor.
+2. W Authentication ustaw własny SMTP. Wbudowana poczta Supabase wysyła tylko do członków projektu.
+3. W szablonach „Magic Link” i „Confirm signup” wstaw kod `{{ .Token }}` zamiast linku.
+4. Wpisz adres projektu i klucz publishable do `src/cloudConfig.js`. Klucza secret / service_role nigdy tu nie dawaj.
 
 ## Gra online
 Konta, ranking i gra online wymagają serwera z folderu `server/` (patrz `DEPLOY.md`). W wersji na stronę są ukryte. Pojawią się, gdy gra zostanie zbudowana ze zmienną `EXPO_PUBLIC_SERVER_URL`.

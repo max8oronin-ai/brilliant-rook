@@ -12,11 +12,11 @@ export const LANGS = [
   { id: 'ru', name: 'Русский', flag: '🇷🇺' },
 ];
 
-let lang = 'pl';
+let lang = 'en'; // język startowy
 const cache = new Map();
 export const getLang = () => lang;
 export function setLang(l) {
-  const next = LANGS.some((x) => x.id === l) ? l : 'pl';
+  const next = LANGS.some((x) => x.id === l) ? l : 'en';
   if (next !== lang) { lang = next; cache.clear(); }
 }
 

@@ -14,7 +14,7 @@ execSync('npx expo export --platform web --output-dir site --clear', { cwd: root
 
 // Ścieżki względne, żeby gra działała też w podfolderze (np. nazwa.github.io/roszada/).
 const html = path.join(out, 'index.html');
-fs.writeFileSync(html, fs.readFileSync(html, 'utf8').replace(/(src|href)="\/(?!\/)/g, '$1="./').replace('<html lang="en">', '<html lang="pl">'));
+fs.writeFileSync(html, fs.readFileSync(html, 'utf8').replace(/(src|href)="\/(?!\/)/g, '$1="./'));
 const jsDir = path.join(out, '_expo', 'static', 'js', 'web');
 let changed = 0;
 for (const f of fs.readdirSync(jsDir).filter((x) => x.endsWith('.js'))) {

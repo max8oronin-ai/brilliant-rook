@@ -9,6 +9,7 @@ import * as C from './src/chess';
 import Board from './src/Board';
 import Piece, { setPieceSet } from './src/Pieces';
 import Settings from './src/Settings';
+import CloudGate from './src/CloudGate';
 import { loadSettings, saveSettings, DEFAULT_SETTINGS } from './src/prefs';
 import { setVoiceEnabled, speak, stop as stopVoice } from './src/voice';
 import { addGame, updateGame, outcomeFor } from './src/history';
@@ -51,6 +52,10 @@ const TIME_CONTROLS = [
 import { TOP_PAD, setBackHandler, setBackGuard } from './src/native';
 
 export default function App() {
+  return <CloudGate><Main /></CloudGate>;
+}
+
+function Main() {
   const [screen, setScreen] = useState('home');
   const [tc, setTc] = useState(TIME_CONTROLS[1]);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
@@ -537,7 +542,7 @@ function Home({ tc, setTc, theme, onSettings, user, onPlay, onOnline, onLogin, o
         <View style={styles.tileGrid}>
           <Tile w={tw} icon="📅" label="Zadanie dnia" sub={streak} color="#ff8a3d" onPress={onDaily} />
           <Tile w={tw} icon="🧩" label="Zadania" color="#ff9f43" onPress={onPuzzles} />
-          <Tile w={tw} icon="🦔" label="Lekcje" color="#ff9fd1" onPress={() => onOpen('lessons')} />
+          <Tile w={tw} icon="📚" label="Lekcje" color="#ff9fd1" onPress={() => onOpen('lessons')} />
           <Tile w={tw} icon="📚" label="Debiuty" color="#7cd67a" onPress={onOpenings} />
           <Tile w={tw} icon="📜" label="Słynne partie" color="#c9a27a" onPress={() => onOpen('famous')} />
           <Tile w={tw} icon="🔁" label="Twoje błędy" color="#ff5c5c" onPress={() => onOpen('mistakes')} />
@@ -710,8 +715,8 @@ function Game({ tc, theme, onBack, onNew, bot, onAnalyze, variant, campaign, onF
       fogMem.current = belief.mem;
       fen = belief.fen;
     }
-    // Zgrzyt: co jakiś czas (losowo) nielegalny ruch, który i tak zostaje na planszy.
-    // Silnik ocenia najsensowniejsze nielegalne ruchy i Zgrzyt gra ten najlepszy — ale tylko gdy
+    // Rex Bluff: co jakiś czas (losowo) nielegalny ruch, który i tak zostaje na planszy.
+    // Silnik ocenia najsensowniejsze nielegalne ruchy i Rex Bluff gra ten najlepszy — ale tylko gdy
     // naprawdę mu się opłaca (nie gorszy niż zwykły ruch); inaczej gra normalnie.
     let chaos = null;
     const tryChaos = coach && coach.chaos && !book && !kill && !fogMode && history.length >= 4 && Math.random() < coach.chaos;

@@ -1,4 +1,4 @@
-// Lekcje od zera z Jeżynką: jak chodzą bierki, bicie, roszada, bicie w przelocie, szach, mat i pat.
+// Lekcje od zera z Ivy: jak chodzą bierki, bicie, roszada, bicie w przelocie, szach, mat i pat.
 // Typy kroków:
 //  stars — zbierz gwiazdki swoją bierką (czarne się nie ruszają, cały czas Twój ruch),
 //  goal  — zrób ruch spełniający warunek (np. roszada); zły ruch jest cofany,
@@ -35,7 +35,7 @@ export const LESSONS = [
     id: 'bishop', icon: '♝', title: 'Goniec',
     steps: [
       { type: 'stars', fen: '7k/8/8/8/8/8/8/2B4K w - - 0 1', stars: ['e3', 'g5', 'd8'],
-        text: 'Goniec chodzi tylko po skosie. Ten tutaj zawsze zostanie na ciemnych polach — uparty jak jeż. Zbierz gwiazdki!' },
+        text: 'Goniec chodzi tylko po skosie. Ten tutaj zawsze zostanie na ciemnych polach. Zbierz gwiazdki!' },
     ],
   },
   {
@@ -56,7 +56,7 @@ export const LESSONS = [
     id: 'king', icon: '♚', title: 'Król',
     steps: [
       { type: 'stars', fen: '7k/8/8/8/8/8/8/4K3 w - - 0 1', stars: ['d2', 'c3', 'c4'],
-        text: 'Król chodzi o jedno pole w każdą stronę. Powoli, ale z godnością. Jak jeż przez ogródek.' },
+        text: 'Król chodzi o jedno pole w każdą stronę. Powoli, ale z godnością.' },
     ],
   },
   {
@@ -107,7 +107,7 @@ export const LESSONS = [
     ],
   },
   {
-    id: 'stalemate', icon: '🦔', title: 'Uwaga na pata',
+    id: 'stalemate', icon: '🤝', title: 'Uwaga na pata',
     steps: [
       { type: 'mate', fen: 'k7/8/1K6/8/8/8/8/2Q5 w - - 0 1',
         text: 'Pat to pułapka: przeciwnik nie jest w szachu, ale nie ma żadnego ruchu — wtedy jest remis! Daj mata, ale nie zamykaj króla bez szacha.' },
@@ -115,7 +115,7 @@ export const LESSONS = [
   },
 ];
 
-const PRAISE = ['Ojej, świetnie!', 'Brawo, na szóstkę!', 'Super! Masz bystre oko.', 'Pięknie! Należy Ci się kawałek szarlotki.', 'Tak jest! Jestem z Ciebie dumna.'];
+const PRAISE = ['Bardzo dobrze.', 'Czysta robota.', 'Super! Masz bystre oko.', 'Pięknie. Tak trzymaj.', 'Tak jest! Jestem z Ciebie dumna.'];
 
 const freshState = (fen) => C.fromFEN(fen);
 
@@ -146,8 +146,8 @@ export default function Lessons({ theme, onBack }) {
   }
   const count = LESSONS.filter((l) => done[l.id]).length;
   return (
-    <Page title="🦔 Lekcje z Jeżynką" onBack={onBack}>
-      <CoachSays coach={jezynka} text={count === LESSONS.length ? 'Wszystkie lekcje zaliczone! Teraz możesz zagrać ze mną. Uprzedzam: mam kolce.' : 'Dzień dobry! Nauczę Cię szachów od zera. Zacznij od pierwszej lekcji, krok po kroku i bez pośpiechu.'} />
+    <Page title="🎓 Lekcje z Ivy" onBack={onBack}>
+      <CoachSays coach={jezynka} text={count === LESSONS.length ? 'Wszystkie lekcje zaliczone! Teraz możesz zagrać ze mną. Uprzedzam: nie daję forów.' : 'Dzień dobry! Nauczę Cię szachów od zera. Zacznij od pierwszej lekcji, krok po kroku i bez pośpiechu.'} />
       <Text style={T.muted}>Ukończone: {count} / {LESSONS.length}</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {LESSONS.map((l, i) => (
