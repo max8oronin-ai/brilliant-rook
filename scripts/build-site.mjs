@@ -12,7 +12,7 @@ delete env.EXPO_PUBLIC_SERVER_URL; // bez serwera: konta i gra online są ukryte
 fs.rmSync(out, { recursive: true, force: true });
 execSync('npx expo export --platform web --output-dir site --clear', { cwd: root, stdio: 'inherit', env });
 
-// Ścieżki względne, żeby gra działała też w podfolderze (np. nazwa.github.io/roszada/).
+// Ścieżki względne, żeby gra działała też w podfolderze (np. nazwa.github.io/brilliant-rook/).
 const html = path.join(out, 'index.html');
 fs.writeFileSync(html, fs.readFileSync(html, 'utf8').replace(/(src|href)="\/(?!\/)/g, '$1="./'));
 const jsDir = path.join(out, '_expo', 'static', 'js', 'web');

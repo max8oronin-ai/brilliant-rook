@@ -1,4 +1,4 @@
-// Serwer gry Roszada: konta, ranking Elo, dobieranie przeciwników i partie online.
+// Serwer gry Brilliant Rook: konta, ranking Elo, dobieranie przeciwników i partie online.
 // Serwer jest "sędzią": sprawdza każdy ruch i sam liczy czas, więc nie da się oszukać zegara ani zasad.
 import express from 'express';
 import cors from 'cors';
@@ -335,7 +335,7 @@ if (HAS_WEB) {
     res.sendFile(path.join(WEB_DIR, 'index.html'));
   });
 } else {
-  app.get('/', (req, res) => res.type('text').send('Serwer Roszada działa ♞'));
+  app.get('/', (req, res) => res.type('text').send('Serwer Brilliant Rook działa ♞'));
 }
 
 /* ------------------------------- PARTIE ONLINE ------------------------------- */
@@ -657,4 +657,4 @@ io.on('connection', (socket) => {
   });
 });
 
-server.listen(PORT, () => console.log(`Serwer Roszada działa: http://localhost:${PORT}`));
+server.listen(PORT, () => console.log(`Serwer Brilliant Rook działa: http://localhost:${PORT}`));

@@ -261,7 +261,7 @@ export async function makeGameGif({ moves, start, theme, color = 'w', result, si
 }
 
 // Zapis/udostępnienie pliku. Zwraca opis dla użytkownika.
-export async function saveGif(blob, name = 'roszada-partia.gif') {
+export async function saveGif(blob, name = 'brilliant-rook.gif') {
   const file = typeof File !== 'undefined' ? new File([blob], name, { type: 'image/gif' }) : null;
   const native = typeof window !== 'undefined' && window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   if (native) {
@@ -270,11 +270,11 @@ export async function saveGif(blob, name = 'roszada-partia.gif') {
     const { Share } = await import('@capacitor/share');
     const b64 = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
     const w = await Filesystem.writeFile({ path: name, data: b64, directory: Directory.Cache });
-    await Share.share({ title: 'Partia z Roszady', files: [w.uri] });
+    await Share.share({ title: 'Partia z Brilliant Rook', files: [w.uri] });
     return tr('Wybierz, gdzie zapisać lub wysłać GIF-a.');
   }
   if (file && navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
-    await navigator.share({ files: [file], title: 'Partia z Roszady' });
+    await navigator.share({ files: [file], title: 'Partia z Brilliant Rook' });
     return 'Udostępniono!';
   }
   const url = URL.createObjectURL(blob);

@@ -1,4 +1,4 @@
-# Obraz serwera gry Roszada (działa na Railway, Render, Fly.io i każdym hostingu z Dockerem).
+# Obraz serwera gry Brilliant Rook (działa na Railway, Render, Fly.io i każdym hostingu z Dockerem).
 FROM node:24-slim
 
 WORKDIR /app

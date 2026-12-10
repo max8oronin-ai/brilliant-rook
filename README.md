@@ -1,4 +1,4 @@
-# Roszada
+# Brilliant Rook
 
 Darmowe szachy w przeglądarce: bez reklam i bez instalowania.
 

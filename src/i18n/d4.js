@@ -64,9 +64,9 @@ export default {
     "About",
     "Об игре"
   ],
-  "Roszada jest darmowa i bez reklam. Postępy zapisują się tylko w tej przeglądarce.": [
-    "Roszada is free and has no ads. Your progress is saved only in this browser.",
-    "Roszada бесплатна и без рекламы. Прогресс сохраняется только в этом браузере."
+  "Brilliant Rook to darmowa gra bez reklam. Postępy zapisują się tylko w tej przeglądarce.": [
+    "Brilliant Rook is free and has no ads. Your progress is saved only in this browser.",
+    "Brilliant Rook — бесплатная игра без рекламы. Прогресс сохраняется только в этом браузере."
   ],
   "Silnik: Stockfish (GPL-3.0). Zadania i nazwy debiutów: Lichess (CC0). Gra na licencji GPL-3.0.": [
     "Engine: Stockfish (GPL-3.0). Puzzles and opening names: Lichess (CC0). The game is licensed under GPL-3.0.",

@@ -32,7 +32,7 @@ railway up
 
 3. W panelu Railway: projekt → usługa → **Settings → Networking → Generate Domain** (dostaniesz adres typu `https://roszada-production.up.railway.app`).
 4. Tamże: **+ New → Volume**, podepnij go pod ścieżkę `/data`.
-5. Sprawdź w przeglądarce adres z punktu 3 — powinno być „Serwer Roszada działa ♞”.
+5. Sprawdź w przeglądarce adres z punktu 3 — powinno być „Serwer Brilliant Rook działa ♞”.
 
 ## Render (darmowy, tylko do testów)
 

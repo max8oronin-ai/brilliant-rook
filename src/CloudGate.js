@@ -81,7 +81,7 @@ function Login({ onDone }) {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: UI.bg }} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
       <View style={styles.box}>
-        <Text noTr style={styles.logo}>♞ Roszada</Text>
+        <Text noTr style={styles.logo}>♜ Brilliant Rook</Text>
         <Text style={styles.title}>{sent ? 'Wpisz kod' : 'Zaloguj się'}</Text>
         <Text style={styles.muted}>{sent ? 'Kod został wysłany na adres:' : 'Podaj e-mail, a wyślemy Ci kod. Bez hasła. Twoje postępy zapiszą się na koncie.'}</Text>
         {sent && <Text noTr style={styles.mail}>{mail}</Text>}

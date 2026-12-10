@@ -374,8 +374,8 @@ function Main() {
 function Logo() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-      <View style={styles.logoBox}><Piece type="N" color="w" size={34} /></View>
-      <Text noTr style={styles.logoText}>Roszada</Text>
+      <View style={styles.logoBox}><Piece type="R" color="w" size={34} /></View>
+      <Text noTr style={styles.logoText}>Brilliant Rook<Text noTr style={{ color: '#1fc7b6' }}>!!</Text></Text>
     </View>
   );
 }
@@ -896,7 +896,7 @@ function Game({ tc, theme, onBack, onNew, bot, onAnalyze, variant, campaign, onF
     setGifBusy('busy');
     try {
       const blob = await makeGameGif({ moves: history.map((h) => h.move), start, theme, color: bot ? C.opp(bot.color) : 'w', result });
-      setGifBusy(await saveGif(blob, `roszada-${new Date().toISOString().slice(0, 10)}.gif`));
+      setGifBusy(await saveGif(blob, `brilliant-rook-${new Date().toISOString().slice(0, 10)}.gif`));
     } catch (e) {
       setGifBusy(e && e.name === 'AbortError' ? null : 'Nie udało się zapisać GIF-a.');
     }

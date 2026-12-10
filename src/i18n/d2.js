@@ -178,7 +178,7 @@ export default {
   "Partia towarzyska — bez wpływu na ranking. Możesz wybrać wariant gry, tempo i kolor.": ["Friendly game — no effect on rating. You can choose the variant, time control and color.", "Товарищеская партия — без влияния на рейтинг. Можно выбрать вариант, контроль времени и цвет."],
   "Partia w operze": ["The Opera Game", "Партия в опере"],
   "Wiecznie zielona": ["The Evergreen Game", "Вечнозелёная партия"],
-  "Partia z Roszady": ["A game from Roszada", "Партия из Roszada"],
+  "Partia z Brilliant Rook": ["A game from Brilliant Rook", "Партия из Brilliant Rook"],
   "Partie": ["Games", "Партии"],
   "partię": ["game", "партию"],
   "partii)": ["games)", "партий)"],

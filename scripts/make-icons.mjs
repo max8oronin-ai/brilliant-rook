@@ -1,4 +1,4 @@
-// Generuje ikonę aplikacji i ekran startowy (PNG) z własnego skoczka Roszady.
+// Generuje ikonę aplikacji i ekran startowy (PNG) z własnej wieży gry Brilliant Rook.
 // Użycie: node scripts/make-icons.mjs  →  assets/icon.png, assets/adaptive-icon.png, assets/splash.png, assets/favicon.png
 // Prosty rasteryzator: ścieżki SVG (M L C Q Z) → wielokąty → wypełnienie z wygładzaniem (4×4 próbki).
 import fs from 'node:fs';
@@ -12,8 +12,11 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'assets');
 fs.mkdirSync(out, { recursive: true });
 
-// --- ścieżki skoczka (te same co w src/Pieces.js, układ 0..100) ---
-const KNIGHT = 'M31 73 C31 62 37 55 45 48 C41 50 35 52 30 50 C24 48 23 42 27 37 C32 31 37 25 42 21 L40 10 L49 16 C57 13 67 18 72 29 C77 40 74 56 68 65 C66 68 66 70 66 73 Z';
+// --- ścieżki wieży (te same co w src/Pieces.js, układ 0..100) ---
+const TOWER = 'M35 73 L38 45 L62 45 L65 73 Z';
+const CROWN = 'M30 46 L31 19 L39.5 19 L39.5 26 L46 26 L46 19 L54 19 L54 26 L60.5 26 L60.5 19 L69 19 L70 46 Z';
+// Znak „!!” (genialny ruch).
+const BANG = (x) => [...flatten(`M${x - 3.1} 10 L${x + 3.1} 10 L${x + 1.9} 23 L${x - 1.9} 23 Z`), ...circle(x, 27.6, 2.6)];
 const BASE1 = 'M24 89 Q23 81 31 80 L69 80 Q77 81 76 89 Z';
 const BASE2 = 'M32 80 Q31 74 36 73 L64 73 Q69 74 68 80 Z';
 
@@ -123,28 +126,29 @@ function canvas(W, H) {
 const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255);
 const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t);
 
-// Skoczek w kwadracie size×size, środek (cx, cy), skala s (px na jednostkę 0..100).
-function drawKnight(cv, cx, cy, s) {
+// Wieża, środek (cx, cy), skala s (px na jednostkę 0..100).
+function drawRook(cv, cx, cy, s) {
   const tf = ([x, y]) => [cx + (x - 50) * s, cy + (y - 52) * s];
-  const grow = (k) => ([x, y]) => tf([50 + (x - 50) * k, 52 + (y - 52) * k]);
-  const body = [...flatten(KNIGHT), ...flatten(BASE2), ...flatten(BASE1)];
-  // Poświata pod skoczkiem.
-  cv.fill(circle(50, 50, 42), hex('#9b6cf0'), tf, 0.18);
-  cv.fill(circle(50, 50, 32), hex('#9b6cf0'), tf, 0.16);
-  // Kontur: ciemna, nieco większa sylwetka pod spodem.
-  cv.fill(body, hex('#141218'), grow(1.075));
+  const parts = [TOWER, CROWN, BASE2, BASE1].map(flatten);
+  cv.fill(circle(50, 50, 42), hex('#1fc7b6'), tf, 0.16);
+  cv.fill(circle(50, 50, 32), hex('#1fc7b6'), tf, 0.16);
+  // Kontur: gruba ciemna linia wokół każdej części, z okrągłymi narożnikami.
+  const dark = hex('#141218');
+  for (const polys of parts) for (const p of polys) p.forEach((q, k) => {
+    cv.fill(strokePoly([q, p[(k + 1) % p.length]], 4.4), dark, tf);
+    cv.fill(circle(q[0], q[1], 2.2), dark, tf);
+  });
   const top = hex('#fffdf7'), bot = hex('#e2d6c0');
   const grad = (x, y) => mix(top, bot, Math.max(0, Math.min(1, ((y - (cy - 45 * s)) / (90 * s)))));
-  cv.fill(flatten(KNIGHT), grad, tf);
-  cv.fill(flatten(BASE2), grad, tf);
-  cv.fill(flatten(BASE1), grad, tf);
-  // Szczegóły: oko, grzywa, złote linie.
-  cv.fill(circle(45, 28, 3.4), hex('#141218'), tf);
-  const mane = flatten('M58 19 C66 27 68 42 63 57')[0];
-  cv.fill(strokePoly(mane, 2.8), hex('#141218'), tf);
-  const gemLine = flatten('M46 57 Q55 60 64 56')[0];
-  cv.fill(strokePoly(gemLine, 3.6), hex('#e0b44c'), tf);
+  for (const polys of parts) cv.fill(polys, grad, tf);
+  cv.fill(strokePoly([[34, 37], [66, 37]], 2.4), dark, tf);
+  cv.fill(strokePoly([[38, 46.5], [62, 46.5]], 2), dark, tf, 0.6);
   cv.fill(strokePoly([[33, 84.5], [67, 84.5]], 2), hex('#c9a23a'), tf);
+  // Odznaka „!!”.
+  cv.fill(circle(74, 19, 17), dark, tf);
+  cv.fill(circle(74, 19, 14.8), hex('#1fc7b6'), tf);
+  cv.fill(BANG(69.2), [1, 1, 1], tf);
+  cv.fill(BANG(78.8), [1, 1, 1], tf);
 }
 
 function background(cv, rounded) {
@@ -170,21 +174,21 @@ function background(cv, rounded) {
 // 1) icon.png — 1024, zaokrąglony kwadrat (iOS/web/Android stara ikona)
 let cv = canvas(1024, 1024);
 background(cv, false);
-drawKnight(cv, 512, 520, 8.2);
+drawRook(cv, 512, 520, 8.2);
 cv.save('icon.png');
 
-// 2) adaptive-icon.png — pierwszy plan Androida (przezroczyste tło, skoczek w bezpiecznej strefie 66%)
+// 2) adaptive-icon.png — pierwszy plan Androida (przezroczyste tło, wieża w bezpiecznej strefie 66%)
 cv = canvas(1024, 1024);
-drawKnight(cv, 512, 520, 5.6);
+drawRook(cv, 512, 520, 5.6);
 cv.save('adaptive-icon.png');
 
-// 3) splash.png — skoczek na przezroczystym tle (kolor tła ustawia app.json)
+// 3) splash.png — wieża na przezroczystym tle (kolor tła ustawia app.json)
 cv = canvas(1024, 1024);
-drawKnight(cv, 512, 512, 6);
+drawRook(cv, 512, 512, 6);
 cv.save('splash.png');
 
 // 4) favicon.png — 64 px
 cv = canvas(64, 64);
 background(cv, true);
-drawKnight(cv, 32, 33, 0.52);
+drawRook(cv, 32, 33, 0.52);
 cv.save('favicon.png');

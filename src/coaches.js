@@ -1,4 +1,4 @@
-// Trenerzy i boty-postacie: własna obsada Roszady: czworo ludzi, kosmita, smok i robot.
+// Trenerzy i boty-postacie: własna obsada gry: czworo ludzi, kosmita, smok i robot.
 // Pola id są stare (puchacz, kosmo…), bo pod nimi zapisane są wyniki graczy i pliki nagrań.
 //
 // openings: linie debiutowe w zapisie UCI (cała sekwencja ruchów obu stron od początku partii).

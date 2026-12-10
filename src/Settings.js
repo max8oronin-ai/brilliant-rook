@@ -140,7 +140,7 @@ export default function Settings({ settings, onChange, onBack }) {
 
         <Text style={styles.label}>O grze</Text>
         <View style={styles.box}>
-          <Text style={styles.text}>{CLOUD ? 'Roszada jest darmowa i bez reklam. Postępy zapisują się na Twoim koncie.' : 'Roszada jest darmowa i bez reklam. Postępy zapisują się tylko w tej przeglądarce.'}</Text>
+          <Text style={styles.text}>{CLOUD ? 'Brilliant Rook to darmowa gra bez reklam. Postępy zapisują się na Twoim koncie.' : 'Brilliant Rook to darmowa gra bez reklam. Postępy zapisują się tylko w tej przeglądarce.'}</Text>
           <Text style={styles.muted}>Silnik: Stockfish (GPL-3.0). Zadania i nazwy debiutów: Lichess (CC0). Gra na licencji GPL-3.0.</Text>
           <Text style={styles.muted}>Postacie są wymyślone. Robot Claude to parodia, a gra nie jest powiązana z Anthropic ani z marką Redragon.</Text>
         </View>

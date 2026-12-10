@@ -27,5 +27,5 @@ export default {
   'Usunąć konto i wszystkie postępy? Tego nie da się cofnąć.': ['Delete your account and all progress? This cannot be undone.', 'Удалить аккаунт и весь прогресс? Это нельзя отменить.'],
   'Tak, usuń konto': ['Yes, delete account', 'Да, удалить аккаунт'],
   'Anuluj': ['Cancel', 'Отмена'],
-  'Roszada jest darmowa i bez reklam. Postępy zapisują się na Twoim koncie.': ['Roszada is free and has no ads. Your progress is saved to your account.', 'Roszada бесплатна и без рекламы. Прогресс сохраняется в твоём аккаунте.'],
+  'Brilliant Rook to darmowa gra bez reklam. Postępy zapisują się na Twoim koncie.': ['Brilliant Rook is free and has no ads. Your progress is saved to your account.', 'Brilliant Rook — бесплатная игра без рекламы. Прогресс сохраняется в твоём аккаунте.'],
 };
