@@ -5,7 +5,8 @@ import { CLOUD_URL, CLOUD_KEY } from './cloudConfig';
 export const ENABLED = !!(CLOUD_URL && CLOUD_KEY);
 const SESSION = 'roszada.cloudSession'; // { access, refresh, expires, id, email }
 const BASE = 'roszada.cloudBase'; // { id, data } — stan po ostatniej synchronizacji
-const LOCAL_ONLY = new Set([SESSION, BASE, 'roszada.token']);
+const PENDING = 'roszada.pendingMail'; // kod wysłany, gracz poszedł po niego do poczty
+const LOCAL_ONLY = new Set([SESSION, BASE, PENDING, 'roszada.token']);
 
 let session = null;
 export const account = () => session;
@@ -37,11 +38,20 @@ async function keep(j) {
   await AsyncStorage.setItem(SESSION, JSON.stringify(session));
 }
 
-export const sendCode = (email) => call('/auth/v1/otp', { method: 'POST', body: { email, create_user: true } });
+export async function sendCode(email) {
+  await call('/auth/v1/otp', { method: 'POST', body: { email, create_user: true } });
+  await AsyncStorage.setItem(PENDING, JSON.stringify({ email, at: Date.now() }));
+}
+// Telefon potrafi przeładować stronę, gdy gracz zagląda do poczty — wtedy wracamy do wpisywania kodu.
+export async function pendingMail() {
+  try { const p = JSON.parse((await AsyncStorage.getItem(PENDING)) || 'null'); return p && Date.now() - p.at < 50 * 60000 ? p.email : null; } catch { return null; }
+}
+export const clearPending = () => AsyncStorage.removeItem(PENDING);
 
 export async function verifyCode(email, code) {
   try {
     await keep(await call('/auth/v1/verify', { method: 'POST', body: { type: 'email', email, token: code } }));
+    await clearPending();
   } catch (e) {
     if (e.status >= 400 && e.status < 500 && e.status !== 429) throw new Error('Kod jest zły albo wygasł.');
     throw e;
@@ -72,6 +82,9 @@ async function token() {
   }
   return session.access;
 }
+
+// Funkcje bazy (gra ze znajomym).
+export const rpc = async (name, body) => call('/rest/v1/rpc/' + name, { method: 'POST', token: await token(), body });
 
 /* ------------------------------- zapis postępów ------------------------------- */
 async function readLocal() {

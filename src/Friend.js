@@ -13,15 +13,19 @@ import { TOP_PAD } from './native';
 const COLORS = [['w', '♔ Białe'], ['random', '🎲 Losowo'], ['b', '♚ Czarne']];
 const colorText = { w: 'białymi', b: 'czarnymi', random: 'losowym kolorem' };
 
-// Link do zaproszenia ma sens tylko w wersji web (strona i serwer pod jednym adresem).
-const inviteLink = (code) => (Platform.OS === 'web' && typeof window !== 'undefined' ? `${window.location.origin}/zagraj/${code}` : null);
+// Link do zaproszenia ma sens tylko w wersji web.
+const inviteLink = (code) => {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
+  return Net.FRIEND ? `${window.location.origin}${window.location.pathname}?play=${code}` : `${window.location.origin}/zagraj/${code}`;
+};
+const canShare = typeof navigator !== 'undefined' && !!navigator.share;
 
 export default function Friend({ user, timeControls, joinCode, onBack }) {
   const [tab, setTab] = useState(joinCode ? 'join' : 'create');
   const [tc, setTc] = useState('5+0');
   const [variant, setVariant] = useState('standard');
   const [color, setColor] = useState('random');
-  const [invite, setInvite] = useState(null);
+  const [invite, setInvite] = useState(() => { const s = Net.getSocket(); return (s && s.invite && s.invite()) || null; });
   const [code, setCode] = useState(joinCode || '');
   const [info, setInfo] = useState(null);
   const [error, setError] = useState(null);
@@ -72,6 +76,8 @@ export default function Friend({ user, timeControls, joinCode, onBack }) {
     } catch {}
   };
 
+  const share = (url) => navigator.share({ title: 'Brilliant Rook', text: tr('Zagraj ze mną w szachy!'), url }).catch(() => {});
+
   const link = invite && inviteLink(invite.code);
   const v = invite && C.variantById(invite.variant);
 
@@ -109,11 +115,14 @@ export default function Friend({ user, timeControls, joinCode, onBack }) {
           ) : (
             <Text style={[styles.muted, { textAlign: 'center' }]}>Podaj znajomemu ten kod — wpisze go w „🤝 Zagraj ze znajomym → Mam kod”.</Text>
           )}
+          {link && canShare && (
+            <Pressable onPress={() => share(link)} style={[styles.bigBtn, { alignSelf: 'stretch' }]}><Text style={styles.bigBtnText}>📤 Wyślij znajomemu</Text></Pressable>
+          )}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
             <ActivityIndicator color={UI.accent} />
             <Text style={styles.text}>Czekam, aż znajomy dołączy…</Text>
           </View>
-          <Text style={[styles.muted, { marginTop: 6 }]}>Zaproszenie jest ważne 30 minut. Nie zamykaj tego ekranu.</Text>
+          <Text style={[styles.muted, { marginTop: 6 }]}>Zaproszenie jest ważne 30 minut. Wyślij link i wróć tutaj: po dołączeniu znajomego masz 3 minuty na pierwszy ruch.</Text>
           <Pressable onPress={() => { sock.emit('invite:cancel'); setInvite(null); }} style={[styles.bigBtn, styles.ghost, { alignSelf: 'stretch' }]}>
             <Text style={[styles.bigBtnText, { color: UI.text }]}>Anuluj zaproszenie</Text>
           </Pressable>

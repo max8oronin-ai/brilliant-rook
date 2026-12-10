@@ -47,6 +47,7 @@ export default function CloudGate({ children }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
+const INVITED = typeof window !== 'undefined' && window.location && /[?&]play=[A-Za-z0-9]{5}/.test(window.location.search);
 const RESEND = 60; // Supabase pozwala na jeden kod na minutę
 
 function Login({ onDone }) {
@@ -59,7 +60,7 @@ function Login({ onDone }) {
   const [wait, setWait] = useState(0);
   const alive = useRef(true);
   setLang(lang);
-  useEffect(() => { loadSettings().then((s) => setL(s.lang)); return () => { alive.current = false; }; }, []);
+  useEffect(() => { loadSettings().then((s) => setL(s.lang)); Cloud.pendingMail().then((m) => { if (m && alive.current) { setEmail(m); setSent(true); } }); return () => { alive.current = false; }; }, []);
   useEffect(() => {
     if (!wait) return;
     const t = setTimeout(() => setWait(wait - 1), 1000);
@@ -90,6 +91,7 @@ function Login({ onDone }) {
           <Image source={require('../assets/logo.png')} style={{ width: 50, height: 50 }} />
           <Text noTr style={styles.logo}>Brilliant Rook<Text noTr style={{ color: '#ffd34d' }}>!!</Text></Text>
         </View>
+        {INVITED && <Text style={styles.invited}>Znajomy zaprasza Cię do partii! Zaloguj się, żeby zagrać.</Text>}
         <Text style={styles.title}>{sent ? 'Wpisz kod' : 'Zaloguj się'}</Text>
         <Text style={styles.muted}>{sent ? 'Kod został wysłany na adres:' : 'Podaj e-mail, a wyślemy Ci kod. Bez hasła. Twoje postępy zapiszą się na koncie.'}</Text>
         {sent && <Text noTr style={styles.mail}>{mail}</Text>}
@@ -104,7 +106,7 @@ function Login({ onDone }) {
         </Pressable>
         {sent && (
           <View style={styles.row}>
-            <Pressable role="button" onPress={() => { setSent(false); setError(''); }}><Text style={styles.link}>Zmień e-mail</Text></Pressable>
+            <Pressable role="button" onPress={() => { Cloud.clearPending(); setSent(false); setError(''); }}><Text style={styles.link}>Zmień e-mail</Text></Pressable>
             <Pressable role="button" disabled={wait > 0 || busy} onPress={send}><Text style={[styles.link, wait > 0 && { color: UI.muted }]}>{wait > 0 ? `Nowy kod za ${wait} s` : 'Wyślij nowy kod'}</Text></Pressable>
           </View>
         )}
@@ -208,6 +210,7 @@ const styles = StyleSheet.create({
   mail: { color: UI.text, fontSize: 15, fontWeight: '800' },
   input: { backgroundColor: UI.card2, color: UI.text, borderRadius: 12, padding: 14, fontSize: 16, width: '100%' },
   code: { fontSize: 26, letterSpacing: 8, textAlign: 'center', fontWeight: '800' },
+  invited: { color: UI.gold, fontSize: 15, fontWeight: '800', lineHeight: 21 },
   error: { color: UI.danger, fontSize: 14, fontWeight: '700' },
   btn: { backgroundColor: UI.accent, borderRadius: 14, paddingVertical: 14, alignItems: 'center' },
   btnText: { color: UI.bg, fontSize: 16, fontWeight: '800' },

@@ -38,6 +38,8 @@ Głosy Toma, Bena, Niny, Henry’ego, Redragona i Claude’a pochodzą z [Kokoro
 ## Konta graczy (kod z e-maila)
 Logowanie jest wyłączone, dopóki `src/cloudConfig.js` jest pusty. Żeby je włączyć:
 1. Utwórz projekt w [Supabase](https://supabase.com) i uruchom `supabase/setup.sql` w SQL Editor.
+
+Gra ze znajomym: uruchom potem tak samo `supabase/games.sql`.
 2. W Authentication ustaw własny SMTP. Wbudowana poczta Supabase wysyła tylko do członków projektu.
 3. W szablonach „Magic Link” i „Confirm signup” wstaw kod `{{ .Token }}` zamiast linku.
 4. Wpisz adres projektu i klucz publishable do `src/cloudConfig.js`. Klucza secret / service_role nigdy tu nie dawaj.

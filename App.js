@@ -63,6 +63,8 @@ function Main() {
   const changeSettings = (s) => { setSettings(s); saveSettings(s); };
   const [gameKey, setGameKey] = useState(0);
   const [user, setUser] = useState(null);
+  const acc = useAccount();
+  const player = user || (Net.FRIEND && acc ? { id: 'me', username: acc.nick } : null); // gra ze znajomym
   const [afterLogin, setAfterLogin] = useState('home');
   const [botLevel, setBotLevel] = useState(3);
   const [botSide, setBotSide] = useState('w'); // kolor gracza: 'w' | 'b' | 'random'
@@ -111,7 +113,7 @@ function Main() {
   const [joinCode, setJoinCode] = useState(null);
   const openFriend = (code) => {
     if (code) setJoinCode(code);
-    if (!user) { setAfterLogin('friend'); setScreen('auth'); return; }
+    if (!player) { setAfterLogin('friend'); setScreen('auth'); return; }
     setScreen('friend');
   };
   // Seria zadań dnia (do kafelka na ekranie głównym).
@@ -158,6 +160,22 @@ function Main() {
     setUser(null);
     setScreen('home');
   }
+
+  // Gra ze znajomym bez serwera: link ?play=KOD, powrót do trwającej partii albo zaproszenia.
+  useEffect(() => {
+    if (!Net.FRIEND) return;
+    const s = Net.startFriend();
+    s.on('game:state', (g) => { if (!g.result) setScreen('online'); });
+    const web = Platform.OS === 'web' && typeof window !== 'undefined';
+    const m = web && window.location.search.match(/[?&]play=([A-Za-z0-9]{5})(?:&|$)/);
+    if (m) {
+      setJoinCode(m[1].toUpperCase());
+      setScreen('friend');
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+    s.resume().then((waiting) => { if (waiting && !m) setScreen((c) => (c === 'home' ? 'friend' : c)); });
+    return () => Net.stopFriend();
+  }, []);
 
   useEffect(() => {
     if (!Net.ONLINE) return; // wersja na stronę: bez kont i gry online
@@ -289,8 +307,8 @@ function Main() {
       {screen === 'famous' && <FamousGames theme={theme} onBack={() => setScreen('home')} />}
       {screen === 'lessons' && <Lessons theme={theme} onBack={() => setScreen('home')} />}
       {screen === 'duel' && <BotDuel theme={theme} onBack={() => setScreen('home')} onAnalyze={openAnalysis} />}
-      {screen === 'friend' && user && (
-        <Friend user={user} timeControls={TIME_CONTROLS.filter((t) => t.base > 0)} joinCode={joinCode} onBack={() => { setJoinCode(null); setScreen('home'); }} />
+      {screen === 'friend' && player && (
+        <Friend user={player} timeControls={TIME_CONTROLS.filter((t) => t.base > 0)} joinCode={joinCode} onBack={() => { setJoinCode(null); setScreen('home'); }} />
       )}
       {screen === 'daily' && <Puzzles daily user={user} theme={theme} onBack={() => setScreen('home')} />}
       {screen === 'achievements' && <AchievementsScreen onBack={() => setScreen('home')} />}
@@ -327,10 +345,10 @@ function Main() {
         <OnlineGame
           key={gameKey}
           tc={tc.base ? tc : TIME_CONTROLS[1]}
-          user={user}
+          user={player}
           theme={theme}
           onBack={() => setScreen('home')}
-          onNew={() => setGameKey((k) => k + 1)}
+          onNew={() => { setGameKey((k) => k + 1); if (Net.FRIEND) { setJoinCode(null); setScreen('friend'); } }}
           onAnalyze={openAnalysis}
         />
       )}
@@ -534,7 +552,7 @@ function Home({ tc, setTc, theme, onSettings, user, onPlay, onOnline, onLogin, o
         <View style={styles.tileGrid}>
           <Tile w={tw} icon="🎓" label="Z trenerem" sub="postacie" color={UI.blue} onPress={onCoaches} />
           <Tile w={tw} icon="👥" label="We dwóch" sub={tc.label} color="#4fd0ff" onPress={() => setSheet('local')} />
-          {Net.ONLINE && <Tile w={tw} icon="🤝" label="Ze znajomym" sub="link · kod" color={UI.gold} onPress={onFriend} />}
+          {(Net.ONLINE || Net.FRIEND) && <Tile w={tw} icon="🤝" label="Ze znajomym" sub="link · kod" color={UI.gold} onPress={onFriend} />}
           {Net.ONLINE && <Tile w={tw} icon="🌍" label="Online" sub={tc.base ? tc.label : 'ranking'} color={UI.accent} onPress={() => setSheet('online')} />}
           <Tile w={tw} icon="🏰" label="Kampania" sub="12 etapów" color="#e0b44c" onPress={onCampaign} />
           <Tile w={tw} icon="🏆" label="Turniej" color="#f5c451" onPress={() => onOpen('tournament')} />
@@ -1464,7 +1482,7 @@ function OnlineGame({ tc, user, theme, onBack, onNew, onAnalyze }) {
     const s = Net.getSocket();
     if (!s) { setError('Brak połączenia z serwerem'); return; }
     const onState = (g) => {
-      if (L.pending && g.moves.length === L.count - 1 && L.id === g.id) {
+      if (!g.reset && L.pending && g.moves.length === L.count - 1 && L.id === g.id) {
         // Serwer jeszcze nie przetworzył naszego ruchu — tylko aktualizujemy zegary itd.
       } else {
         if (L.id !== g.id || g.moves.length < L.count) {
@@ -1626,8 +1644,8 @@ function OnlineGame({ tc, user, theme, onBack, onNew, onAnalyze }) {
           ) : (
             <>
               <ActivityIndicator size="large" color={UI.accent} />
-              <Text style={[styles.modalTitle, { marginTop: 18 }]}>Szukam przeciwnika…</Text>
-              <Text style={{ color: UI.muted }}>{tc.name} · {tc.label} · Twój ranking {user[tc.cat]}</Text>
+              <Text style={[styles.modalTitle, { marginTop: 18 }]}>{Net.FRIEND ? 'Łączę…' : 'Szukam przeciwnika…'}</Text>
+              {!Net.FRIEND && <Text style={{ color: UI.muted }}>{tc.name} · {tc.label} · Twój ranking {user[tc.cat]}</Text>}
               <Text style={{ color: UI.muted, marginTop: 6 }}>{secs} s</Text>
             </>
           )}

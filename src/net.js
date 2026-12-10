@@ -4,6 +4,8 @@ import Constants from 'expo-constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { io } from 'socket.io-client';
 import * as Local from './local';
+import { ENABLED } from './cloud';
+import { getFriend, startFriend, stopFriend } from './friendNet';
 
 function serverUrl() {
   if (process.env.EXPO_PUBLIC_SERVER_URL) return process.env.EXPO_PUBLIC_SERVER_URL;
@@ -17,6 +19,10 @@ function serverUrl() {
 
 // Konta, ranking i gra online istnieją tylko, gdy podczas budowania podano adres serwera.
 export const ONLINE = !!process.env.EXPO_PUBLIC_SERVER_URL;
+
+// Gra ze znajomym działa też bez serwera: przez konta w chmurze (src/friendNet.js).
+export const FRIEND = !ONLINE && ENABLED;
+export { startFriend, stopFriend };
 
 export let API = serverUrl();
 // Adres serwera wpisany w ustawieniach (np. w zainstalowanej aplikacji na telefonie).
@@ -93,4 +99,4 @@ export function disconnect() {
   if (socket) socket.disconnect();
   socket = null;
 }
-export const getSocket = () => socket;
+export const getSocket = () => (FRIEND ? getFriend() : socket);
