@@ -99,41 +99,6 @@ function HumanMouth({ talk, mood, y, color, full }) {
   );
 }
 
-// Duże kreskówkowe oczy. xs = środki oczu, lid = kolor powieki (zwykle kolor futra).
-function BigEyes({ blink, mood, xs = [40, 60], y = 45, r = 6, iris = '#e0a52e', lid = '#8a5a34', line = '#231a14' }) {
-  return (
-    <G>
-      {xs.map((x) => {
-        if (blink) return <Path key={x} d={`M${x - r} ${y} Q${x} ${y + r * 0.6} ${x + r} ${y}`} stroke={line} strokeWidth="2" fill="none" strokeLinecap="round" />;
-        if (mood === 'happy') return <Path key={x} d={`M${x - r} ${y + 2} Q${x} ${y - r} ${x + r} ${y + 2}`} stroke={line} strokeWidth="2.4" fill="none" strokeLinecap="round" />;
-        const pupil = mood === 'shocked' ? r * 0.28 : r * 0.48;
-        const lx = mood === 'thinking' ? r * 0.25 : 0;
-        const ly = mood === 'thinking' ? -r * 0.25 : mood === 'sad' ? r * 0.2 : 0;
-        return (
-          <G key={x}>
-            <Circle cx={x} cy={y} r={r} fill="#fffdf6" stroke={line} strokeWidth="1" />
-            <Circle cx={x + lx} cy={y + ly} r={r * 0.74} fill={iris} />
-            <Circle cx={x + lx} cy={y + ly} r={pupil} fill="#14100d" />
-            <Circle cx={x + r * 0.3} cy={y - r * 0.34} r={r * 0.2} fill="#fff" />
-            {(mood === 'smug' || mood === 'sad') && (
-              <Path d={`M${x - r - 0.6} ${y} Q${x} ${y - r * 0.5} ${x + r + 0.6} ${y} A${r + 0.6} ${r + 0.6} 0 0 0 ${x - r - 0.6} ${y} Z`} fill={lid} stroke={line} strokeWidth="1" />
-            )}
-          </G>
-        );
-      })}
-      {mood === 'sad' && !blink && <Path d={`M${xs[0] - 3} ${y + r} q-2 3.6 0 5 q2 -1.4 0 -5 Z`} fill="#9fe3ff" />}
-    </G>
-  );
-}
-
-// Pyszczek pod nosem: y = linia ust.
-function Snout({ talk, mood, y = 61, line = '#4a2d20', w = 5 }) {
-  if (talk || mood === 'shocked') return <Ellipse cx="50" cy={y + 1} rx={w * 0.6} ry={mood === 'shocked' ? 3.4 : 2.6} fill="#5b1f1f" />;
-  if (mood === 'sad') return <Path d={`M${50 - w} ${y + 2} Q50 ${y - 2} ${50 + w} ${y + 2}`} stroke={line} strokeWidth="1.6" fill="none" strokeLinecap="round" />;
-  if (mood === 'smug' || mood === 'thinking') return <Path d={`M${50 - w} ${y + 1} Q51 ${y + 2} ${50 + w} ${y - 1.5}`} stroke={line} strokeWidth="1.6" fill="none" strokeLinecap="round" />;
-  return <Path d={`M${50 - w} ${y - 1} Q50 ${y + (mood === 'happy' ? 6 : 3)} ${50 + w} ${y - 1}`} stroke={line} strokeWidth="1.6" fill="none" strokeLinecap="round" />;
-}
-
 /* ------------------------------- postacie (własne, fikcyjne osoby) ------------------------------- */
 
 const DRAW = {
@@ -154,22 +119,57 @@ const DRAW = {
     </G>
   ) },
 
-  // Cosmo: fioletowy, trójoki kosmita w pomarańczowym skafandrze.
-  kosmo: { bg: '#1d2350', render: ({ blink, talk, mood, g }) => (
+  // Cosmo: zielony kosmita z czułkami i słuchawkami, w fioletowej bluzie.
+  kosmo: { bg: '#2f6f3c', render: ({ blink, talk, mood, g }) => (
     <G>
-      <Circle cx="16" cy="24" r="1.2" fill="#fff" /><Circle cx="84" cy="30" r="1.5" fill="#fff" /><Circle cx="80" cy="66" r="1" fill="#fff" />
-      <Path d="M12 106 C14 86 30 77 50 77 C70 77 86 86 88 106 Z" fill={g('#f08a3c')} />
-      <Ellipse cx="50" cy="78" rx="21" ry="6" fill={g('#dfe4f2')} />
-      <Circle cx="66" cy="93" r="4" fill={g('#4fd0ff')} />
-      <Path d="M50 22 Q46 13 53 7" stroke="#a26be8" strokeWidth="3" fill="none" strokeLinecap="round" />
-      <Circle cx="54" cy="7" r="4" fill={g('#ff7ac6')} />
-      <Path d="M22 58 C18 34 32 20 50 20 C68 20 82 34 78 58 C77 72 66 77 50 77 C34 77 23 72 22 58 Z" fill={g('#a26be8')} />
-      <Path d="M29 42 Q33 28 45 26" stroke="#cfa8ff" strokeWidth="3.2" fill="none" strokeLinecap="round" opacity="0.8" />
-      <Circle cx="29" cy="62" r="2.6" fill={g('#8650cc')} /><Circle cx="72" cy="60" r="3.2" fill={g('#8650cc')} /><Circle cx="67" cy="67" r="1.8" fill={g('#8650cc')} />
-      <BigEyes blink={blink} mood={mood} xs={[34, 66]} y={48} r={6.4} iris="#35d0ba" lid="#8650cc" />
-      <BigEyes blink={blink} mood={mood === 'sad' ? 'neutral' : mood} xs={[50]} y={37} r={7.2} iris="#ffcf4a" lid="#8650cc" />
-      <Snout talk={talk} mood={mood} y={62} line="#4a2386" w={8} />
-      {!talk && mood !== 'shocked' && mood !== 'sad' && <Path d="M47 63.6 l2 3.4 l2 -3.2 Z" fill="#fff" />}
+      <Path d="M12 104 C14 82 30 74 50 74 C70 74 86 82 88 104 Z" fill={g('#6c4ad6')} />
+      <Path d="M38 75 Q50 86 62 75" stroke="#5737b8" strokeWidth="3" fill="none" />
+      <Rect x="45" y="62" width="10" height="13" fill={g('#6fc95f')} />
+      <Line x1="41" y1="24" x2="35" y2="9" stroke="#6fc95f" strokeWidth="2.4" strokeLinecap="round" />
+      <Line x1="59" y1="24" x2="65" y2="9" stroke="#6fc95f" strokeWidth="2.4" strokeLinecap="round" />
+      <Circle cx="35" cy="8" r="3.4" fill={g('#c6ff9e')} />
+      <Circle cx="65" cy="8" r="3.4" fill={g('#c6ff9e')} />
+      <Ellipse cx="50" cy="44" rx="22" ry="23.5" fill={g('#8fe07f')} stroke="#5aa94c" strokeWidth="1" />
+      {/* słuchawki streamera */}
+      <Path d="M26 46 C25 17 75 17 74 46" stroke="#24242c" strokeWidth="4" fill="none" />
+      <Rect x="22" y="40" width="7" height="14" rx="3" fill={g('#24242c')} />
+      <Rect x="71" y="40" width="7" height="14" rx="3" fill={g('#24242c')} />
+      {blink ? (
+        <G>
+          <Path d="M35 46 Q41 49 47 45" stroke="#10140f" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+          <Path d="M53 45 Q59 49 65 46" stroke="#10140f" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+        </G>
+      ) : mood === 'happy' ? (
+        <G>
+          <Path d="M34.5 46.5 Q40.5 37.5 47 45.5" stroke="#10140f" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+          <Path d="M53 45.5 Q59.5 37.5 65.5 46.5" stroke="#10140f" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+        </G>
+      ) : (
+        <G transform={mood === 'shocked' ? 'translate(50 44) scale(1.2) translate(-50 -44)' : undefined}>
+          <Path d="M34 43 C35 36 45 37 47 45 C47 51 37 51 34 43 Z" fill="#10140f" />
+          <Path d="M66 43 C65 36 55 37 53 45 C53 51 63 51 66 43 Z" fill="#10140f" />
+          <Circle cx={mood === 'thinking' ? 44 : 42.5} cy={mood === 'thinking' ? 40.5 : mood === 'sad' ? 44.5 : 41.5} r={mood === 'shocked' ? 1.2 : 1.8} fill="#fff" />
+          <Circle cx={mood === 'thinking' ? 62.5 : 61} cy={mood === 'thinking' ? 40.5 : mood === 'sad' ? 44.5 : 41.5} r={mood === 'shocked' ? 1.2 : 1.8} fill="#fff" />
+          {/* opadnięte powieki: smutek / pewność siebie */}
+          {(mood === 'sad' || mood === 'smug') && (
+            <Path d="M33 42 C36 36 45 36.5 48 43 L48 41 L33 40 Z M67 42 C64 36 55 36.5 52 43 L52 41 L67 40 Z" fill={g('#8fe07f')} stroke="#5aa94c" strokeWidth="0.8" />
+          )}
+        </G>
+      )}
+      {mood === 'sad' && <Path d="M38 51 q-1.6 3 0 4.2 q1.6 -1.2 0 -4.2 Z" fill={g('#9fe3ff')} />}
+      {talk ? (
+        <Ellipse cx="50" cy="58" rx={mood === 'shocked' ? 3.4 : 4.2} ry={mood === 'shocked' ? 4.2 : 3.2} fill="#3b1a1a" />
+      ) : mood === 'shocked' ? (
+        <Ellipse cx="50" cy="58.4" rx="2.8" ry="3.6" fill="#3b1a1a" />
+      ) : mood === 'happy' ? (
+        <Path d="M42.5 56 Q50 65.5 57.5 56 Z" fill="#3b1a1a" stroke="#2f5a28" strokeWidth="1.2" strokeLinejoin="round" />
+      ) : mood === 'sad' ? (
+        <Path d="M45 60 Q50 55.8 55 60" stroke="#2f5a28" strokeWidth="1.9" fill="none" strokeLinecap="round" />
+      ) : mood === 'smug' || mood === 'thinking' ? (
+        <Path d="M45 58.4 Q50.5 59.4 56 56" stroke="#2f5a28" strokeWidth="1.9" fill="none" strokeLinecap="round" />
+      ) : (
+        <Path d="M44.5 57 Q50 61.5 55.5 57" stroke="#2f5a28" strokeWidth="1.9" fill="none" strokeLinecap="round" />
+      )}
     </G>
   ) },
 

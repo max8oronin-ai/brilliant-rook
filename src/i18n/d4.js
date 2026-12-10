@@ -156,9 +156,9 @@ export default {
     "alien · gambits",
     "инопланетянин · гамбиты"
   ],
-  "Rozbił statek na Ziemi i został, bo spodobały mu się szachy. Ma troje oczu i żadnego szacunku do własnych pionów.": [
-    "He crashed his ship on Earth and stayed because he liked chess. Three eyes and no respect for his own pawns.",
-    "Разбил корабль на Земле и остался, потому что полюбил шахматы. Три глаза и никакого уважения к своим пешкам."
+  "Rozbił statek na Ziemi i został, bo spodobały mu się szachy. Nie rozstaje się ze słuchawkami i nie ma żadnego szacunku do własnych pionów.": [
+    "He crashed his ship on Earth and stayed because he liked chess. He never takes off his headphones and has no respect for his own pawns.",
+    "Разбил корабль на Земле и остался, потому что полюбил шахматы. Не расстаётся с наушниками и совсем не жалеет своих пешек."
   ],
   "smok · uczy od zera": [
     "dragon · teaches from scratch",
