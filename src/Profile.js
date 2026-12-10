@@ -10,6 +10,7 @@ import { coachById } from './coaches';
 import { variantById } from './chess';
 import { Avatar } from './CoachesScreen';
 import { UI } from './theme';
+import { useAccount } from './CloudGate';
 
 import { TOP_PAD } from './native';
 const MODE = { local: '👥', bot: '🤖', coach: '🎭', trainer: '🎓', online: '🌍', friend: '🤝', campaign: '🏰', tournament: '🏆' };
@@ -18,6 +19,7 @@ const fmtDate = (t) => { const d = new Date(t); return `${d.getDate()}.${String(
 
 export default function Profile({ user, onBack, onOpenGame, onAchievements }) {
   const { width } = useWindowDimensions();
+  const acc = useAccount();
   const pageW = Math.min(width - 32, 820);
   const [games, setGames] = useState(null);
   const [cat, setCat] = useState('blitz');
@@ -53,7 +55,7 @@ export default function Profile({ user, onBack, onOpenGame, onAchievements }) {
     <ScrollView contentContainerStyle={[styles.page, { paddingTop: TOP_PAD }]}>
       <View style={{ width: pageW, gap: 12 }}>
         <Pressable onPress={onBack}><Text style={styles.back}>‹ Wróć</Text></Pressable>
-        <Text style={styles.hero}>👤 {user ? user.username : 'Twój profil'}</Text>
+        {acc ? <Text noTr style={styles.hero}>👤 {acc.nick}</Text> : <Text style={styles.hero}>👤 {user ? user.username : 'Twój profil'}</Text>}
         {onAchievements && (
           <Pressable onPress={onAchievements} style={{ backgroundColor: '#221d10', borderColor: UI.gold, borderWidth: 1, borderRadius: 14, padding: 12 }}>
             <Text style={{ color: UI.gold, fontWeight: '900', fontSize: 16 }}>🏅 Osiągnięcia ›</Text>

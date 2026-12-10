@@ -9,7 +9,7 @@ import * as C from './src/chess';
 import Board from './src/Board';
 import Piece, { setPieceSet } from './src/Pieces';
 import Settings from './src/Settings';
-import CloudGate from './src/CloudGate';
+import CloudGate, { useAccount } from './src/CloudGate';
 import { loadSettings, saveSettings, DEFAULT_SETTINGS } from './src/prefs';
 import { setVoiceEnabled, speak, stop as stopVoice } from './src/voice';
 import { addGame, updateGame, outcomeFor } from './src/history';
@@ -492,23 +492,25 @@ function Tile({ icon, label, sub, color, onPress, wide, w }) {
 function Home({ tc, setTc, theme, onSettings, user, onPlay, onOnline, onLogin, onLogout, onLeaderboard, botLevel, setBotLevel, botSide, setBotSide, onBot, botOdds, setBotOdds, onPuzzles, onCoaches, onProfile, onOpenings, variant, setVariant, daily, onCampaign, onDuel, onFriend, onDaily, onAchievements, onOpen }) {
   const [sheet, setSheet] = useState(null); // 'bot' | 'local' | 'online'
   const { width } = useWindowDimensions();
+  const acc = useAccount();
+  const [gridW, setGridW] = useState(0); // prawdziwa szerokość (bez paska przewijania)
   const start = useMemo(() => C.initialState(), []);
   const streak = daily && daily.streak ? `🔥 ${daily.streak}` : daily && daily.today === 'solved' ? '✅' : null;
   const info = Net.BOT_LEVELS.find((l) => l.level === botLevel);
   const heroBoard = Math.min(150, Math.max(110, (Math.min(width, 760) - 32) * 0.34));
   const section = (t) => <Text style={styles.section}>{t}</Text>;
   // Kafelki: 4 w rzędzie (2 na wąskim telefonie), zawsze równej szerokości.
-  const innerW = Math.min(width - 32, 760);
+  const innerW = gridW || Math.min(width - 32, 760);
   const cols = innerW >= 520 ? 4 : 2;
   const tw = Math.floor((innerW - 10 * (cols - 1)) / cols);
   return (
     <ScrollView contentContainerStyle={[styles.page, { paddingTop: TOP_PAD }]}>
-      <View style={styles.homeInner}>
+      <View style={styles.homeInner} onLayout={(e) => setGridW(Math.floor(e.nativeEvent.layout.width))}>
         <View style={styles.rowBetween}>
           <Logo />
           <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
             <Pressable onPress={user || !Net.ONLINE ? onProfile : onLogin} aria-label={tr('Profil')} style={[styles.pill, width < 480 && { paddingHorizontal: 11 }]}>
-              {width < 480 ? <Text style={{ fontSize: 17 }}>👤</Text> : <Text style={styles.pillText} numberOfLines={1}>👤 {user ? user.username : Net.ONLINE ? 'Zaloguj' : 'Profil'}</Text>}
+              {width < 480 ? <Text style={{ fontSize: 17 }}>👤</Text> : acc ? <Text noTr style={[styles.pillText, { maxWidth: 190 }]} numberOfLines={1}>👤 {acc.nick}</Text> : <Text style={styles.pillText} numberOfLines={1}>👤 {user ? user.username : Net.ONLINE ? 'Zaloguj' : 'Profil'}</Text>}
             </Pressable>
             <Pressable onPress={onSettings} aria-label={tr('Ustawienia')} style={[styles.pill, { paddingHorizontal: 11 }]}><Text style={{ fontSize: 17 }}>⚙️</Text></Pressable>
           </View>
@@ -598,6 +600,7 @@ function VariantInfo({ state }) {
 // variant = { id, pos } — wariant gry (pos: numer ustawienia Chess960)
 // campaign = { title } — partia z kampanii; onFinish(outcome) zgłasza wynik ('win' | 'loss' | 'draw')
 function Game({ tc, theme, onBack, onNew, bot, onAnalyze, variant, campaign, onFinish }) {
+  const acc = useAccount();
   const { width, height } = useWindowDimensions();
   const wide = width >= 900;
   const boardSize = Math.floor(
@@ -1028,7 +1031,7 @@ function Game({ tc, theme, onBack, onNew, bot, onAnalyze, variant, campaign, onF
   const topColor = C.opp(bottomColor);
   const botInfo = bot && (coach ? { name: coach.name, elo: bot.elo } : Net.BOT_LEVELS.find((l) => l.level === bot.level));
   const names = bot
-    ? { [bot.color]: coach ? `${coach.emoji} ${coach.name}${trainer ? ' (trener)' : ''}` : `🤖 ${botInfo.name}`, [C.opp(bot.color)]: 'Ty' }
+    ? { [bot.color]: coach ? `${coach.emoji} ${coach.name}${trainer ? ' (trener)' : ''}` : `🤖 ${botInfo.name}`, [C.opp(bot.color)]: (acc && acc.nick) || 'Ty' }
     : { w: 'Gracz 1 · białe', b: 'Gracz 2 · czarne' };
   const ratings = bot ? { [bot.color]: botInfo.elo } : {};
   const arrows = hint ? [{ from: hint.from, to: hint.to }] : null;

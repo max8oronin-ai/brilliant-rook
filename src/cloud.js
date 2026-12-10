@@ -134,6 +134,13 @@ async function doSync(full) {
   await AsyncStorage.setItem(BASE, JSON.stringify({ id, data: merged }));
 }
 
+// Nazwa gracza: zwykły wpis w zapisie gry, więc sama trafia na konto.
+const NICK = 'roszada.nick';
+export const NICK_MAX = 20;
+export const cleanNick = (t) => t.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2060-\u2069]/g, '').replace(/\s+/g, ' ').trim().slice(0, NICK_MAX).trim();
+export const loadNick = async () => (await AsyncStorage.getItem(NICK)) || '';
+export const saveNick = (n) => AsyncStorage.setItem(NICK, n);
+
 // Wylogowanie: najpierw zapis w chmurze, potem czyszczenie tej przeglądarki.
 export async function signOut() {
   await sync();

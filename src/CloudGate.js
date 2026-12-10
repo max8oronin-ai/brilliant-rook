@@ -8,16 +8,20 @@ import { loadSettings, saveSettings } from './prefs';
 import * as Cloud from './cloud';
 
 const Ctx = createContext(null);
-export const useAccount = () => useContext(Ctx); // { email, signOut, deleteAccount } albo null
+export const useAccount = () => useContext(Ctx); // { email, nick, rename, signOut, deleteAccount } albo null
 
 export default function CloudGate({ children }) {
-  const [phase, setPhase] = useState(Cloud.ENABLED ? 'load' : 'play'); // load | login | play
+  const [phase, setPhase] = useState(Cloud.ENABLED ? 'load' : 'play'); // load | login | name | play
+  const [nick, setNick] = useState('');
   const enter = async () => {
     setPhase('load');
     // Bez internetu też można grać: postępy wyślą się później. Wygasła sesja → logowanie.
     await Cloud.sync(true).catch(() => {});
-    setPhase(Cloud.account() ? 'play' : 'login');
+    const n = await Cloud.loadNick();
+    setNick(n);
+    setPhase(!Cloud.account() ? 'login' : n ? 'play' : 'name');
   };
+  const rename = async (n) => { await Cloud.saveNick(n); setNick(n); Cloud.sync().catch(() => {}); };
   useEffect(() => {
     if (Cloud.ENABLED) Cloud.restore().then((s) => (s ? enter() : setPhase('login')));
   }, []);
@@ -33,9 +37,10 @@ export default function CloudGate({ children }) {
 
   if (phase === 'load') return <View style={styles.center}><ActivityIndicator color={UI.accent} size="large" /></View>;
   if (phase === 'login') return <Login onDone={enter} />;
+  if (phase === 'name') return <PickName onDone={async (n) => { await rename(n); setPhase('play'); }} />;
   const a = Cloud.account();
   const value = a && {
-    email: a.email,
+    email: a.email, nick, rename,
     signOut: async () => { await Cloud.signOut(); setPhase('login'); },
     deleteAccount: async () => { await Cloud.deleteAccount(); setPhase('login'); },
   };
@@ -113,13 +118,43 @@ function Login({ onDone }) {
   );
 }
 
+// Pierwsze logowanie: gracz wybiera nazwę.
+function PickName({ onDone }) {
+  const [, setL] = useState('en');
+  const [name, setName] = useState('');
+  const [error, setError] = useState('');
+  useEffect(() => { loadSettings().then((s) => { setLang(s.lang); setL(s.lang); }); }, []);
+  const save = () => {
+    const n = Cloud.cleanNick(name);
+    if (n.length < 2) { setError('Nazwa musi mieć co najmniej 2 znaki.'); return; }
+    onDone(n);
+  };
+  return (
+    <ScrollView style={{ flex: 1, backgroundColor: UI.bg }} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+      <View style={styles.box}>
+        <Text style={styles.title}>Jak się nazywasz w grze?</Text>
+        <Text style={styles.muted}>Nie musi to być prawdziwe imię. Nazwę zmienisz w ustawieniach.</Text>
+        <TextInput style={styles.input} value={name} onChangeText={setName} onSubmitEditing={save} maxLength={Cloud.NICK_MAX} autoFocus blurOnSubmit={false} autoComplete="nickname" aria-label={tr('Nazwa gracza')} placeholder={tr('Nazwa gracza')} placeholderTextColor={UI.muted} />
+        {!!error && <Text style={styles.error}>{error}</Text>}
+        <Pressable role="button" onPress={save} style={styles.btn}><Text style={styles.btnText}>Zacznij grać</Text></Pressable>
+      </View>
+    </ScrollView>
+  );
+}
+
 // Sekcja „Konto” w ustawieniach.
 export function AccountBox() {
   const acc = useAccount();
   const [ask, setAsk] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [name, setName] = useState(null); // null = nie edytuje
   if (!acc) return null;
+  const saveName = async () => {
+    const n = Cloud.cleanNick(name);
+    if (n.length < 2) { setError('Nazwa musi mieć co najmniej 2 znaki.'); return; }
+    setError(''); await acc.rename(n); setName(null);
+  };
   const run = async (fn) => {
     setBusy(true); setError('');
     try { await fn(); } catch (e) { setError(e.message); setBusy(false); }
@@ -128,7 +163,21 @@ export function AccountBox() {
     <View style={{ gap: 12 }}>
       <Text style={styles.label}>Konto</Text>
       <View style={styles.card}>
-        <Text noTr style={styles.mail}>{acc.email}</Text>
+        {name === null ? (
+          <View style={[styles.row, { alignItems: 'center' }]}>
+            <Text noTr style={[styles.mail, { fontSize: 18 }]}>{acc.nick}</Text>
+            <Pressable role="button" onPress={() => setName(acc.nick)}><Text style={styles.link}>Zmień nazwę</Text></Pressable>
+          </View>
+        ) : (
+          <>
+            <TextInput style={styles.input} value={name} onChangeText={setName} onSubmitEditing={saveName} maxLength={Cloud.NICK_MAX} autoFocus blurOnSubmit={false} aria-label={tr('Nazwa gracza')} />
+            <View style={[styles.row, { justifyContent: 'flex-start' }]}>
+              <Pressable role="button" style={styles.chip} onPress={saveName}><Text style={styles.chipText}>Zapisz nazwę</Text></Pressable>
+              <Pressable role="button" style={styles.chip} onPress={() => { setName(null); setError(''); }}><Text style={styles.chipText}>Anuluj</Text></Pressable>
+            </View>
+          </>
+        )}
+        <Text noTr style={styles.muted}>{acc.email}</Text>
         {ask && <Text style={styles.error}>Usunąć konto i wszystkie postępy? Tego nie da się cofnąć.</Text>}
         {!!error && <Text style={styles.error}>{error}</Text>}
         <View style={[styles.row, { justifyContent: 'flex-start' }]}>
