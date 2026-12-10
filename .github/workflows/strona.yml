@@ -12,11 +12,8 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  strona:
+  budowa:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,5 +25,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+  # Osobny etap: GitHub widzi paczkę dopiero chwilę po jej zapisaniu.
+  publikacja:
+    needs: budowa
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - run: sleep 20
       - id: deploy
         uses: actions/deploy-pages@v4
