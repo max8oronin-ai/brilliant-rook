@@ -24,4 +24,7 @@ for (const f of fs.readdirSync(jsDir).filter((x) => x.endsWith('.js'))) {
 }
 fs.writeFileSync(path.join(out, '.nojekyll'), ''); // GitHub Pages: nie pomijaj folderu _expo
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(out, 'LICENSE.txt'));
+for (const f of ['data/puzzles.json', 'data/openings.json', 'engine/stockfish-19-lite-single.js', 'engine/stockfish-19-lite-single.wasm']) {
+  if (!fs.existsSync(path.join(out, f))) throw new Error(`Brakuje pliku gry: ${f}`);
+}
 console.log(`\nGotowe: ${out} (poprawione ścieżki: ${changed})`);

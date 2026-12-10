@@ -5,5 +5,5 @@ site/
 .env
 server/.secret
 server/*.db*
-data/
+/data/
 scripts/i18n-keys.json
