@@ -37,7 +37,7 @@ const ALL = [
   { id: 'openings_5', icon: '📚', name: 'Teoretyk', desc: 'Opanuj 5 linii w treningu debiutów.', progress: (d) => [d.openings, 5] },
   { id: 'famous', icon: '📜', name: 'Historyk', desc: 'Przejdź do końca słynną partię w „Zgadnij ruch”.', test: (d) => !!d.flags.famousDone },
   { id: 'tournament', icon: '🏆', name: 'Mistrz turnieju', desc: 'Wygraj turniej z postaciami.', test: (d) => !!d.flags.tournamentWon },
-  { id: 'lessons', icon: '🎓', name: 'Uczeń Ivy', desc: 'Ukończ wszystkie lekcje z Ivy.', test: (d) => !!d.flags.lessonsDone },
+  { id: 'lessons', icon: '🎓', name: 'Uczeń smoka', desc: 'Ukończ wszystkie lekcje z Redragonem.', test: (d) => !!d.flags.lessonsDone },
   { id: 'duel', icon: '🍿', name: 'Widz', desc: 'Obejrzyj do końca pojedynek dwóch postaci.', test: (d) => !!d.flags.duelWatched },
 ];
 // Bez serwera nie da się zdobyć osiągnięć za grę online.

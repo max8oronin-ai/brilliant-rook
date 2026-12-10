@@ -1,4 +1,4 @@
-// Trenerzy i boty-postacie: własna obsada Roszady — fikcyjni ludzie.
+// Trenerzy i boty-postacie: własna obsada Roszady: czworo ludzi, kosmita, smok i robot.
 // Pola id są stare (puchacz, kosmo…), bo pod nimi zapisane są wyniki graczy i pliki nagrań.
 //
 // openings: linie debiutowe w zapisie UCI (cała sekwencja ruchów obu stron od początku partii).
@@ -9,7 +9,7 @@
 export const COACHES = [
   {
     id: 'puchacz',
-    name: 'Victor Hale',
+    name: 'Tom',
     title: 'wykładowca szachów',
     emoji: '👨‍🏫',
     color: '#3fb8a5',
@@ -62,14 +62,14 @@ export const COACHES = [
   },
   {
     id: 'kosmo',
-    name: 'Cosmo Reyes',
-    title: 'łowca UFO · gambity',
-    emoji: '🛸',
+    name: 'Cosmo',
+    title: 'kosmita · gambity',
+    emoji: '👽',
     color: '#b98cff',
     elo: 2200,
     thinkMs: [400, 900],
     style: 'Same gambity: duński, Evansa, Stafforda, łotewski. Pułapki na każdym kroku.',
-    bio: 'Prowadzi nocne radio o UFO i twierdzi, że sam jest z innej planety. Mówi przez filtr kosmity i nie szanuje własnych pionów.',
+    bio: 'Rozbił statek na Ziemi i został, bo spodobały mu się szachy. Ma troje oczu i żadnego szacunku do własnych pionów.',
     openings: {
       w: [
         { name: 'Fried Liver', moves: 'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7 e8f7 d1f3 f7e6 b1c3' },
@@ -129,7 +129,7 @@ export const COACHES = [
   },
   {
     id: 'borzymir',
-    name: 'Gregor Stone',
+    name: 'Ben',
     title: 'były himalaista · końcówki',
     emoji: '🏔️',
     color: '#8fc36b',
@@ -184,7 +184,7 @@ export const COACHES = [
   },
   {
     id: 'blysk',
-    name: 'Nina Volt',
+    name: 'Nina',
     title: 'kurierka · szachy błyskawiczne',
     emoji: '⚡',
     color: '#f5c451',
@@ -248,7 +248,7 @@ export const COACHES = [
   },
   {
     id: 'kasjan',
-    name: 'Edmund Crane',
+    name: 'Henry',
     title: 'archiwista · strażnik teorii',
     emoji: '🎩',
     color: '#c39bff',
@@ -295,14 +295,14 @@ export const COACHES = [
   },
   {
     id: 'jezynka',
-    name: 'Ivy Blackwood',
-    title: 'uczy od zera · nie wybacza błędów',
-    emoji: '🖤',
-    color: '#ff9fb4',
+    name: 'Redragon',
+    title: 'smok · uczy od zera',
+    emoji: '🐉',
+    color: '#ff6a4d',
     elo: 3000,
     thinkMs: [1000, 2000],
-    style: 'Oddaje inicjatywę i czeka. Kto zaatakuje zbyt szybko, ten przegrywa.',
-    bio: 'Uprzejma, cierpliwa i zawsze uśmiechnięta. Dopiero w końcówce widać, że od początku wiedziała, jak to się skończy.',
+    style: 'Oddaje inicjatywę i czeka. Kto zaatakuje zbyt szybko, ten się sparzy.',
+    bio: 'Ma tysiąc lat i tyle samo cierpliwości. Uczy każdego, kto przyjdzie, a potem spokojnie pali jego pozycję.',
     openings: {
       w: [
         { name: "Scotch Game", moves: 'e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5' },
@@ -319,18 +319,18 @@ export const COACHES = [
       ],
     },
     lines: {
-      greet: ["Hi. Let's play a nice, friendly game.", "Don't worry. I'm only a teacher."],
+      greet: ["Hi. Let's play a nice, friendly game.", "Don't worry. I already had lunch."],
       opening: ['The {name}. I like this one.', 'Oh, the {name}. How cute.'],
       userBlunder: ['Oops. That was a mistake. For you.', "Thank you. I'll keep that."],
       userMistake: ['Hmm. Interesting choice.', 'Are you sure about that?'],
-      userGood: ['Not bad. For a beginner.', "Good move. It won't save you."],
+      userGood: ['Not bad. For a human.', "Good move. It won't save you."],
       capture: ['Mine now.', "I'll take that."],
       check: ['Check.', 'Check. Where will you run?'],
       win: ['I won. You can try again… if you want.', 'That was fun. For me.'],
       lose: ["You beat me? That's… unexpected.", "Well played. I'll remember this."],
       draw: ['A draw. How boring.'],
       tBrilliant: ["Brilliant. Now I am a little scared.","A sacrifice? Clever. Very clever."],
-      tGreat: ["The only good move. You found it.","Only move. Impressive… for a beginner."],
+      tGreat: ["The only good move. You found it.","Only move. Impressive… for a human."],
       tBest: ['Perfect.', "Good. You're learning."],
       tGood: ['Fine.', 'Okay.'],
       tInaccuracy: ['{best} was better.', 'I would have played {best}.'],
@@ -349,9 +349,9 @@ export const COACHES = [
   },
   {
     id: 'zgrzyt',
-    name: 'Rex Bluff',
-    title: 'uliczny gracz · „9999 Elo”',
-    emoji: '🃏',
+    name: 'Claude',
+    title: 'czatbot · „9999 Elo”',
+    emoji: '🤖',
     color: '#e08a52',
     elo: 9999,
     thinkMs: [700, 1500],
@@ -360,8 +360,8 @@ export const COACHES = [
     chaos: 0.3,
     // Naprawdę gra na takim poziomie (9999 to tylko przechwałka) — jak bot, nie w trybie trenera.
     playElo: 2300,
-    style: 'Gra całkiem nieźle… dopóki nie odwrócisz wzroku. Wtedy bierki zmieniają miejsce.',
-    bio: 'Gra na pieniądze w parku i zna wszystkie sztuczki poza uczciwymi. Jego nielegalne ruchy zostają na planszy.',
+    style: 'Gra jak silnik… dopóki nie wymyśli własnych zasad.',
+    bio: 'Robot-czatbot (żartobliwa parodia). Twierdzi, że ma 9999 Elo i zna wszystkie zasady, a czasem teleportuje bierki. Nielegalne ruchy zostają na planszy.',
     openings: {
       w: [
         { name: "Bongcloud Attack", moves: 'e2e4 e7e5 e1e2' },
@@ -373,33 +373,33 @@ export const COACHES = [
       ],
     },
     lines: {
-      greet: ["Hello! I am rated 9999. Let's have a fair game.", "Sit down, friend. I know almost all the rules."],
-      opening: ['The {name}. I invented it, you know.', "Ah, the {name}. Works every time in the park."],
-      userBlunder: ['Great move! Actually no, that was a blunder.', 'Ouch. That move loses.'],
+      greet: ["Hello! I am rated 9999. Let's have a fair game.", "Sure! I'd be happy to play chess with you. I know all the rules."],
+      opening: ['The {name}. A great choice, as an AI.', "Ah, the {name}. I've read about it in a lot of books."],
+      userBlunder: ['Great move! Actually no, that was a blunder.', 'I apologize, but that move loses.'],
       userMistake: ['Interesting. Not optimal, though.', "Hmm. I wouldn't have played that."],
-      userGood: ['Good move! Lucky, but good.', 'Impressive. Still, I am rated 9999.'],
+      userGood: ['Good move! I have updated my strategy.', 'Impressive. Still, I am rated 9999.'],
       capture: ['I will take that.', 'Capturing. As planned.'],
       check: ['Check!', 'Check. I am confident about this one.'],
       win: ['Victory! I am rated 9999 for a reason.', 'Good game! I won fair and square.'],
-      lose: ['Wait. It seems I lost.', 'Interesting. That should not be possible.'],
+      lose: ['I apologize for the confusion. It seems I lost.', 'Interesting. That should not be possible.'],
       draw: ['A draw. Both sides played perfectly.'],
       // Po nielegalnym ruchu.
       illegal: [
         'Totally legal move. Trust me.',
         'I checked the rules. This is allowed.',
-        'Where I play, this move is legal.',
+        'As an AI, I can confirm this move is legal.',
         'Brilliant move! The knight can do that now.',
         "Don't worry about it.",
-        "My hand slipped, but this is a standard move.",
+        "I'm sorry for any confusion, but this is a standard move.",
         'My piece is just very talented.',
       ],
-      tBrilliant: ['Brilliant! I was about to show you that one.', 'Wow. A brilliant sacrifice.'],
+      tBrilliant: ['Brilliant! I did not see that in my training data.', 'Wow. A brilliant sacrifice.'],
       tGreat: ['The only move! Well found.', 'Great move. Everything else was losing.'],
       tBest: ['Correct! That is the best move.', 'Perfect. The engine agrees with you.'],
       tGood: ['Good move.', 'Okay, that works.'],
       tInaccuracy: ['{best} was a bit better.', 'Not bad, but consider {best}.'],
       tMistake: ['That is a mistake. {best} was correct.', 'Hmm. {best} was the move.'],
-      tBlunder: ['Ha! That is a blunder. {best} was the move.', 'Oh no. You needed {best}.'],
+      tBlunder: ['I apologize, but that is a blunder. {best} was the move.', 'Oh no. You needed {best}.'],
     },
   },
 ];

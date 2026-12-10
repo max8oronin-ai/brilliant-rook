@@ -1,4 +1,4 @@
-// „Zgadnij ruch” — słynne partie. Grasz stroną zwycięzcy; przeciwnik gra sam. Komentuje Edmund Crane.
+// „Zgadnij ruch” — słynne partie. Grasz stroną zwycięzcy; przeciwnik gra sam. Komentuje Henry.
 // Punkty: trafienie za pierwszym razem 3, za drugim 1; po dwóch pudłach strzałka, po trzech ruch pokazany.
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Pressable } from 'react-native';
@@ -29,7 +29,7 @@ export default function FamousGames({ theme, onBack }) {
       <Text style={T.hero}>Zgadnij ruch</Text>
       <Text style={T.sub}>
         Zagraj ruchy mistrzów w najsłynniejszych partiach w historii. Za trafienie za pierwszym razem dostajesz 3 punkty, za drugim — 1.
-        Komentuje Edmund Crane.
+        Komentuje Henry.
       </Text>
       {FAMOUS.map((g) => {
         const myMoves = g.moves.split(' ').filter((_, i) => (i % 2 === 0) === (g.side === 'w')).length;

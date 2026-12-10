@@ -715,8 +715,8 @@ function Game({ tc, theme, onBack, onNew, bot, onAnalyze, variant, campaign, onF
       fogMem.current = belief.mem;
       fen = belief.fen;
     }
-    // Rex Bluff: co jakiś czas (losowo) nielegalny ruch, który i tak zostaje na planszy.
-    // Silnik ocenia najsensowniejsze nielegalne ruchy i Rex Bluff gra ten najlepszy — ale tylko gdy
+    // Claude: co jakiś czas (losowo) nielegalny ruch, który i tak zostaje na planszy.
+    // Silnik ocenia najsensowniejsze nielegalne ruchy i Claude gra ten najlepszy — ale tylko gdy
     // naprawdę mu się opłaca (nie gorszy niż zwykły ruch); inaczej gra normalnie.
     let chaos = null;
     const tryChaos = coach && coach.chaos && !book && !kill && !fogMode && history.length >= 4 && Math.random() < coach.chaos;

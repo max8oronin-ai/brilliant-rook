@@ -15,7 +15,7 @@ const write = (key, v) => AsyncStorage.setItem(key, JSON.stringify(v)).catch(() 
 // Drabinka postaci: akt I — rozgrzewka na rosnącym Elo, akt II — każda postać na swoim prawdziwym Elo.
 // reward: motyw planszy odblokowany za wygraną w tym etapie.
 export const STAGES = [
-  { id: 1, act: 1, coach: 'jezynka', elo: 500, title: 'Pierwsza lekcja u Ivy' },
+  { id: 1, act: 1, coach: 'jezynka', elo: 500, title: 'Pierwsza lekcja u smoka' },
   { id: 2, act: 1, coach: 'kosmo', elo: 800, title: 'Pierwsza pułapka' },
   { id: 3, act: 1, coach: 'puchacz', elo: 1100, title: 'Wykład otwarty' },
   { id: 4, act: 1, coach: 'kasjan', elo: 1400, title: 'Kurz z archiwum' },
@@ -26,7 +26,7 @@ export const STAGES = [
   { id: 9, act: 2, coach: 'kasjan', elo: 2750, title: 'Zamknięte archiwum' },
   { id: 10, act: 2, coach: 'blysk', elo: 2800, title: 'Szybszy niż zegar' },
   { id: 11, act: 2, coach: 'borzymir', elo: 2850, title: 'Atak szczytowy' },
-  { id: 12, act: 2, coach: 'jezynka', elo: 3000, title: 'Ivy już się nie uśmiecha', reward: 'kosmos' },
+  { id: 12, act: 2, coach: 'jezynka', elo: 3000, title: 'Redragon zieje ogniem', reward: 'kosmos' },
 ];
 const CAMP_KEY = 'roszada.campaign';
 // { cleared: [id], tries: { id: liczba prób } }

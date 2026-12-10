@@ -15,7 +15,7 @@ const VOICES = {
   borzymir: { pitch: 0.7, rate: 0.9, n: 1 },
   blysk: { pitch: 1.05, rate: 1.25, f: true, n: 0 },
   kasjan: { pitch: 0.8, rate: 0.88, n: 2 },
-  jezynka: { pitch: 0.95, rate: 0.92, f: true, n: 1 },
+  jezynka: { pitch: 0.6, rate: 0.88, n: 2 },
   zgrzyt: { pitch: 1.1, rate: 1.15, n: 3 },
 };
 

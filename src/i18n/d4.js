@@ -48,10 +48,6 @@ export default {
     "Super! You've got a sharp eye.",
     "Супер! У тебя зоркий глаз."
   ],
-  "Tak jest! Jestem z Ciebie dumna.": [
-    "Yes! I'm proud of you.",
-    "Так держать! Я тобой горжусь."
-  ],
   "Dzień dobry! Nauczę Cię szachów od zera. Zacznij od pierwszej lekcji, krok po kroku i bez pośpiechu.": [
     "Hello! I'll teach you chess from scratch. Start with the first lesson, step by step and without hurry.",
     "Привет! Я научу тебя шахматам с нуля. Начни с первого урока, шаг за шагом и без спешки."
@@ -84,14 +80,6 @@ export default {
     "He has lectured on chess at a university for thirty years. He explains every mistake until it stops hurting.",
     "Тридцать лет преподаёт шахматы в университете. Разбирает каждую ошибку, пока она не перестанет болеть."
   ],
-  "łowca UFO · gambity": [
-    "UFO hunter · gambits",
-    "охотник за НЛО · гамбиты"
-  ],
-  "Prowadzi nocne radio o UFO i twierdzi, że sam jest z innej planety. Mówi przez filtr kosmity i nie szanuje własnych pionów.": [
-    "He hosts a late-night UFO radio show and claims to be from another planet. He talks through an alien voice filter and has no respect for his own pawns.",
-    "Ведёт ночное радио об НЛО и уверяет, что сам с другой планеты. Говорит через инопланетный фильтр и не жалеет своих пешек."
-  ],
   "były himalaista · końcówki": [
     "former mountaineer · endgames",
     "бывший альпинист · эндшпиль"
@@ -115,34 +103,6 @@ export default {
   "Pracuje w archiwum pełnym starych zapisów partii. Pamięta każdą i każdej ma coś do zarzucenia.": [
     "He works in an archive full of old game records. He remembers every one and finds fault with them all.",
     "Работает в архиве, полном старых записей партий. Помнит каждую и к каждой имеет претензии."
-  ],
-  "uczy od zera · nie wybacza błędów": [
-    "teaches from scratch · forgives nothing",
-    "учит с нуля · не прощает ошибок"
-  ],
-  "Uprzejma, cierpliwa i zawsze uśmiechnięta. Dopiero w końcówce widać, że od początku wiedziała, jak to się skończy.": [
-    "Polite, patient and always smiling. Only in the endgame do you notice she knew from the start how it would end.",
-    "Вежливая, терпеливая и всегда с улыбкой. Лишь в эндшпиле видно, что она с самого начала знала, чем всё кончится."
-  ],
-  "Oddaje inicjatywę i czeka. Kto zaatakuje zbyt szybko, ten przegrywa.": [
-    "She gives you the initiative and waits. Attack too soon and you lose.",
-    "Отдаёт инициативу и ждёт. Кто атакует слишком рано, тот проигрывает."
-  ],
-  "uliczny gracz · „9999 Elo”": [
-    "street hustler · “9999 Elo”",
-    "уличный игрок · «9999 Эло»"
-  ],
-  "Gra na pieniądze w parku i zna wszystkie sztuczki poza uczciwymi. Jego nielegalne ruchy zostają na planszy.": [
-    "He hustles chess in the park and knows every trick except the honest ones. His illegal moves stay on the board.",
-    "Играет на деньги в парке и знает все трюки, кроме честных. Его нелегальные ходы остаются на доске."
-  ],
-  "Gra całkiem nieźle… dopóki nie odwrócisz wzroku. Wtedy bierki zmieniają miejsce.": [
-    "Plays quite well… until you look away. Then the pieces move on their own.",
-    "Играет вполне неплохо… пока ты не отвернёшься. Тогда фигуры меняют места."
-  ],
-  "Pierwsza lekcja u Ivy": [
-    "Ivy's first lesson",
-    "Первый урок у Айви"
   ],
   "Wykład otwarty": [
     "Open lecture",
@@ -168,14 +128,6 @@ export default {
     "Summit push",
     "Штурм вершины"
   ],
-  "Ivy już się nie uśmiecha": [
-    "Ivy is no longer smiling",
-    "Айви больше не улыбается"
-  ],
-  "🎓 Lekcje z Ivy": [
-    "🎓 Lessons with Ivy",
-    "🎓 Уроки с Айви"
-  ],
   "Goniec chodzi tylko po skosie. Ten tutaj zawsze zostanie na ciemnych polach. Zbierz gwiazdki!": [
     "The bishop moves only diagonally. This one will always stay on dark squares. Collect the stars!",
     "Слон ходит только по диагонали. Этот всегда останется на тёмных полях. Собери звёздочки!"
@@ -196,20 +148,72 @@ export default {
     "Beautiful. Keep it up.",
     "Красиво. Так держать."
   ],
-  "Uczeń Ivy": [
-    "Ivy's student",
-    "Ученик Айви"
-  ],
-  "Ukończ wszystkie lekcje z Ivy.": [
-    "Complete all lessons with Ivy.",
-    "Пройди все уроки с Айви."
-  ],
   "Wszystkie lekcje zaliczone! Teraz możesz zagrać ze mną. Uprzedzam: nie daję forów.": [
     "All lessons completed! Now you can play me. Fair warning: I go easy on no one.",
     "Все уроки пройдены! Теперь можешь сыграть со мной. Предупреждаю: поблажек не будет."
   ],
-  "Zagraj ruchy mistrzów w najsłynniejszych partiach w historii. Za trafienie za pierwszym razem dostajesz 3 punkty, za drugim — 1. Komentuje Edmund Crane.": [
-    "Play the masters' moves in the most famous games in history. A first-try hit gives 3 points, a second-try hit 1. Commentary by Edmund Crane.",
-    "Сыграй ходы мастеров в самых знаменитых партиях в истории. За попадание с первого раза — 3 очка, со второго — 1. Комментирует Edmund Crane."
+  "kosmita · gambity": [
+    "alien · gambits",
+    "инопланетянин · гамбиты"
+  ],
+  "Rozbił statek na Ziemi i został, bo spodobały mu się szachy. Ma troje oczu i żadnego szacunku do własnych pionów.": [
+    "He crashed his ship on Earth and stayed because he liked chess. Three eyes and no respect for his own pawns.",
+    "Разбил корабль на Земле и остался, потому что полюбил шахматы. Три глаза и никакого уважения к своим пешкам."
+  ],
+  "smok · uczy od zera": [
+    "dragon · teaches from scratch",
+    "дракон · учит с нуля"
+  ],
+  "Ma tysiąc lat i tyle samo cierpliwości. Uczy każdego, kto przyjdzie, a potem spokojnie pali jego pozycję.": [
+    "He is a thousand years old and just as patient. He teaches anyone who comes, then calmly burns their position down.",
+    "Ему тысяча лет, и терпения у него столько же. Учит каждого, кто придёт, а потом спокойно сжигает его позицию."
+  ],
+  "Oddaje inicjatywę i czeka. Kto zaatakuje zbyt szybko, ten się sparzy.": [
+    "He gives you the initiative and waits. Attack too soon and you get burned.",
+    "Отдаёт инициативу и ждёт. Кто атакует слишком рано, тот обожжётся."
+  ],
+  "czatbot · „9999 Elo”": [
+    "chatbot · “9999 Elo”",
+    "чат-бот · «9999 Эло»"
+  ],
+  "Robot-czatbot (żartobliwa parodia). Twierdzi, że ma 9999 Elo i zna wszystkie zasady, a czasem teleportuje bierki. Nielegalne ruchy zostają na planszy.": [
+    "A chatbot robot (a light-hearted parody). He claims to be rated 9999 and to know all the rules, and sometimes teleports pieces. His illegal moves stay on the board.",
+    "Робот-чат-бот (шуточная пародия). Уверяет, что у него 9999 Эло и что он знает все правила, а иногда телепортирует фигуры. Его нелегальные ходы остаются на доске."
+  ],
+  "Gra jak silnik… dopóki nie wymyśli własnych zasad.": [
+    "Plays like an engine… until he makes up his own rules.",
+    "Играет как движок… пока не придумает свои правила."
+  ],
+  "Pierwsza lekcja u smoka": [
+    "The dragon's first lesson",
+    "Первый урок у дракона"
+  ],
+  "Redragon zieje ogniem": [
+    "Redragon breathes fire",
+    "Редрагон дышит огнём"
+  ],
+  "🐉 Lekcje z Redragonem": [
+    "🐉 Lessons with Redragon",
+    "🐉 Уроки с Redragon"
+  ],
+  "Tak jest! Jestem z Ciebie dumny.": [
+    "Yes! I'm proud of you.",
+    "Так держать! Я тобой горжусь."
+  ],
+  "Uczeń smoka": [
+    "The dragon's student",
+    "Ученик дракона"
+  ],
+  "Ukończ wszystkie lekcje z Redragonem.": [
+    "Complete all lessons with Redragon.",
+    "Пройди все уроки с Redragon."
+  ],
+  "Zagraj ruchy mistrzów w najsłynniejszych partiach w historii. Za trafienie za pierwszym razem dostajesz 3 punkty, za drugim — 1. Komentuje Henry.": [
+    "Play the masters' moves in the most famous games in history. A first-try hit gives 3 points, a second-try hit 1. Commentary by Henry.",
+    "Сыграй ходы мастеров в самых знаменитых партиях в истории. За попадание с первого раза — 3 очка, со второго — 1. Комментирует Henry."
+  ],
+  "Postacie są wymyślone. Robot Claude to parodia, a gra nie jest powiązana z Anthropic ani z marką Redragon.": [
+    "The characters are fictional. Claude the robot is a parody, and the game is not affiliated with Anthropic or the Redragon brand.",
+    "Персонажи вымышлены. Робот Claude — пародия, а игра не связана ни с Anthropic, ни с брендом Redragon."
   ]
 };

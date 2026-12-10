@@ -7,3 +7,4 @@ server/.secret
 server/*.db*
 /data/
 scripts/i18n-keys.json
+assets/voices/*-lines.txt

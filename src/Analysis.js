@@ -127,7 +127,7 @@ export default function Analysis({ moves, myColor, theme, onBack, coach: gameCoa
     const played = [];
     for (const mv of moves) {
       const s = states[states.length - 1];
-      // Nielegalny ruch Rexa zostaje w partii takim, jaki był.
+      // Nielegalny ruch robota zostaje w partii takim, jaki był.
       const m = mv.illegal ? mv : C.legalMoves(s, mv.from).find((x) => x.to === mv.to && (x.promo || null) === (mv.promo || null));
       if (!m) break;
       played.push({ move: m, san: C.toSAN(s, m) });

@@ -3,7 +3,7 @@
 // kiwanie głową przy mówieniu oraz miny i reakcje (mood): happy, shocked, sad, thinking, smug — z emotką w dymku.
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { View, Animated, Easing, Platform } from 'react-native';
-import Svg, { Path, Circle, Ellipse, Rect, G, Defs, LinearGradient, RadialGradient, Stop } from 'react-native-svg';
+import Svg, { Path, Circle, Ellipse, Rect, Line, G, Defs, LinearGradient, RadialGradient, Stop } from 'react-native-svg';
 
 const NATIVE = Platform.OS !== 'web';
 
@@ -99,10 +99,45 @@ function HumanMouth({ talk, mood, y, color, full }) {
   );
 }
 
+// Duże kreskówkowe oczy. xs = środki oczu, lid = kolor powieki (zwykle kolor futra).
+function BigEyes({ blink, mood, xs = [40, 60], y = 45, r = 6, iris = '#e0a52e', lid = '#8a5a34', line = '#231a14' }) {
+  return (
+    <G>
+      {xs.map((x) => {
+        if (blink) return <Path key={x} d={`M${x - r} ${y} Q${x} ${y + r * 0.6} ${x + r} ${y}`} stroke={line} strokeWidth="2" fill="none" strokeLinecap="round" />;
+        if (mood === 'happy') return <Path key={x} d={`M${x - r} ${y + 2} Q${x} ${y - r} ${x + r} ${y + 2}`} stroke={line} strokeWidth="2.4" fill="none" strokeLinecap="round" />;
+        const pupil = mood === 'shocked' ? r * 0.28 : r * 0.48;
+        const lx = mood === 'thinking' ? r * 0.25 : 0;
+        const ly = mood === 'thinking' ? -r * 0.25 : mood === 'sad' ? r * 0.2 : 0;
+        return (
+          <G key={x}>
+            <Circle cx={x} cy={y} r={r} fill="#fffdf6" stroke={line} strokeWidth="1" />
+            <Circle cx={x + lx} cy={y + ly} r={r * 0.74} fill={iris} />
+            <Circle cx={x + lx} cy={y + ly} r={pupil} fill="#14100d" />
+            <Circle cx={x + r * 0.3} cy={y - r * 0.34} r={r * 0.2} fill="#fff" />
+            {(mood === 'smug' || mood === 'sad') && (
+              <Path d={`M${x - r - 0.6} ${y} Q${x} ${y - r * 0.5} ${x + r + 0.6} ${y} A${r + 0.6} ${r + 0.6} 0 0 0 ${x - r - 0.6} ${y} Z`} fill={lid} stroke={line} strokeWidth="1" />
+            )}
+          </G>
+        );
+      })}
+      {mood === 'sad' && !blink && <Path d={`M${xs[0] - 3} ${y + r} q-2 3.6 0 5 q2 -1.4 0 -5 Z`} fill="#9fe3ff" />}
+    </G>
+  );
+}
+
+// Pyszczek pod nosem: y = linia ust.
+function Snout({ talk, mood, y = 61, line = '#4a2d20', w = 5 }) {
+  if (talk || mood === 'shocked') return <Ellipse cx="50" cy={y + 1} rx={w * 0.6} ry={mood === 'shocked' ? 3.4 : 2.6} fill="#5b1f1f" />;
+  if (mood === 'sad') return <Path d={`M${50 - w} ${y + 2} Q50 ${y - 2} ${50 + w} ${y + 2}`} stroke={line} strokeWidth="1.6" fill="none" strokeLinecap="round" />;
+  if (mood === 'smug' || mood === 'thinking') return <Path d={`M${50 - w} ${y + 1} Q51 ${y + 2} ${50 + w} ${y - 1.5}`} stroke={line} strokeWidth="1.6" fill="none" strokeLinecap="round" />;
+  return <Path d={`M${50 - w} ${y - 1} Q50 ${y + (mood === 'happy' ? 6 : 3)} ${50 + w} ${y - 1}`} stroke={line} strokeWidth="1.6" fill="none" strokeLinecap="round" />;
+}
+
 /* ------------------------------- postacie (własne, fikcyjne osoby) ------------------------------- */
 
 const DRAW = {
-  // Victor Hale: siwiejący wykładowca po pięćdziesiątce, broda, tweed i kamizelka.
+  // Tom: siwiejący wykładowca po pięćdziesiątce, broda, tweed i kamizelka.
   puchacz: { bg: '#2f5f5a', render: (p) => (
     <G>
       <Path d="M10 106 C12 88 28 80 42 77 L58 77 C72 80 88 88 90 106 Z" fill={p.g('#6b5a48')} />
@@ -119,25 +154,26 @@ const DRAW = {
     </G>
   ) },
 
-  // Cosmo Reyes: łowca UFO, kręcone włosy z fioletowymi końcami, słuchawki i pomarańczowa kurtka lotnicza.
-  kosmo: { bg: '#2a2550', render: (p) => (
+  // Cosmo: fioletowy, trójoki kosmita w pomarańczowym skafandrze.
+  kosmo: { bg: '#1d2350', render: ({ blink, talk, mood, g }) => (
     <G>
-      <Path d="M10 106 C12 88 28 81 42 77 L58 77 C72 81 88 88 90 106 Z" fill={p.g('#c8662c')} />
-      <Path d="M40 78 L50 92 L60 78 L60 106 L40 106 Z" fill={p.g('#20222e')} />
-      <Path d="M38 77 L33 86 L43 100 L46 88 Z M62 77 L67 86 L57 100 L54 88 Z" fill={p.g('#8c4219')} />
-      <Ellipse cx="74" cy="95" rx="6" ry="2.2" fill={p.g('#7de0c8')} /><Path d="M71 94 Q74 89 77 94 Z" fill={p.g('#d7fff4')} />
-      <Path d="M29 50 C22 30 32 10 50 10 C68 10 78 30 71 50 L66 52 L34 52 Z" fill={p.g('#33223f')} />
-      <Head g={p.g} face="oval" skin={p.t('#c98f66')} shade={p.t('#9d6543')} />
-      <Path d="M40 65 Q50 73 60 65 Q56 72 50 73 Q44 72 40 65 Z" fill={p.g('#3b2730')} opacity="0.8" />
-      <Features {...p} iris="#4a7d4e" hair="#2c1c2c" shade="#99603f" brow={2} lips="#7d3d35" />
-      {[[34, 30, 6], [39, 23, 7], [47, 19, 7.4], [56, 20, 7.4], [63, 26, 6.6], [67, 34, 5], [31, 38, 4.6]].map(([x, y, r]) => <Circle key={x} cx={x} cy={y} r={r} fill={p.g('#3d2850')} />)}
-      {[[36, 20, 3.6], [45, 13.5, 4], [56, 14, 4], [65, 21, 3.6]].map(([x, y, r]) => <Circle key={x} cx={x} cy={y} r={r} fill={p.g('#8a58d0')} />)}
-      <Path d="M29 44 C26 18 38 8 50 8 C62 8 74 18 71 44" stroke="#d9dce6" strokeWidth="2.8" fill="none" />
-      <Rect x="26" y="40" width="7" height="14" rx="3.4" fill={p.g('#49d3b4')} /><Rect x="67" y="40" width="7" height="14" rx="3.4" fill={p.g('#2fa88e')} />
+      <Circle cx="16" cy="24" r="1.2" fill="#fff" /><Circle cx="84" cy="30" r="1.5" fill="#fff" /><Circle cx="80" cy="66" r="1" fill="#fff" />
+      <Path d="M12 106 C14 86 30 77 50 77 C70 77 86 86 88 106 Z" fill={g('#f08a3c')} />
+      <Ellipse cx="50" cy="78" rx="21" ry="6" fill={g('#dfe4f2')} />
+      <Circle cx="66" cy="93" r="4" fill={g('#4fd0ff')} />
+      <Path d="M50 22 Q46 13 53 7" stroke="#a26be8" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <Circle cx="54" cy="7" r="4" fill={g('#ff7ac6')} />
+      <Path d="M22 58 C18 34 32 20 50 20 C68 20 82 34 78 58 C77 72 66 77 50 77 C34 77 23 72 22 58 Z" fill={g('#a26be8')} />
+      <Path d="M29 42 Q33 28 45 26" stroke="#cfa8ff" strokeWidth="3.2" fill="none" strokeLinecap="round" opacity="0.8" />
+      <Circle cx="29" cy="62" r="2.6" fill={g('#8650cc')} /><Circle cx="72" cy="60" r="3.2" fill={g('#8650cc')} /><Circle cx="67" cy="67" r="1.8" fill={g('#8650cc')} />
+      <BigEyes blink={blink} mood={mood} xs={[34, 66]} y={48} r={6.4} iris="#35d0ba" lid="#8650cc" />
+      <BigEyes blink={blink} mood={mood === 'sad' ? 'neutral' : mood} xs={[50]} y={37} r={7.2} iris="#ffcf4a" lid="#8650cc" />
+      <Snout talk={talk} mood={mood} y={62} line="#4a2386" w={8} />
+      {!talk && mood !== 'shocked' && mood !== 'sad' && <Path d="M47 63.6 l2 3.4 l2 -3.2 Z" fill="#fff" />}
     </G>
   ) },
 
-  // Gregor Stone: potężny były himalaista, ogolona głowa, gęsta ruda broda, golf.
+  // Ben: potężny były himalaista, ogolona głowa, gęsta ruda broda, golf.
   borzymir: { bg: '#465c43', render: (p) => (
     <G>
       <Path d="M2 106 C5 86 24 79 40 75 L60 75 C76 79 95 86 98 106 Z" fill={p.g('#2f3b45')} />
@@ -154,7 +190,7 @@ const DRAW = {
     </G>
   ) },
 
-  // Nina Volt: kurierka rowerowa, krótkie platynowe włosy, czarna skórzana kurtka.
+  // Nina: kurierka rowerowa, krótkie platynowe włosy, czarna skórzana kurtka.
   blysk: { bg: '#8a6a24', render: (p) => (
     <G>
       <Path d="M14 106 C16 89 30 82 43 78 L57 78 C70 82 84 89 86 106 Z" fill={p.g('#1d1f27')} />
@@ -169,7 +205,7 @@ const DRAW = {
     </G>
   ) },
 
-  // Edmund Crane: surowy archiwista, zaczesane do tyłu siwe włosy, wąsy, okulary i trzyczęściowy garnitur.
+  // Henry: surowy archiwista, zaczesane do tyłu siwe włosy, wąsy, okulary i trzyczęściowy garnitur.
   kasjan: { bg: '#4b4059', render: (p) => (
     <G>
       <Path d="M12 106 C14 89 29 82 42 78 L58 78 C71 82 86 89 88 106 Z" fill={p.g('#22242e')} />
@@ -188,39 +224,103 @@ const DRAW = {
     </G>
   ) },
 
-  // Ivy Blackwood: opanowana nauczycielka, długie czarne włosy, ciemnozielona marynarka.
-  jezynka: { bg: '#6d4656', render: (p) => (
-    <G>
-      <Path d="M29 92 C24 64 24 12 50 12 C76 12 76 64 71 92 Z" fill={p.g('#17151c')} />
-      <Path d="M16 106 C18 90 31 83 43 79 L57 79 C69 83 82 90 84 106 Z" fill={p.g('#1f4a40')} />
-      <Path d="M43 78 L50 97 L57 78 Z" fill={p.g('#f0d3c2')} />
-      <Path d="M42 78 L34 84 L47 106 L50 97 Z M58 78 L66 84 L53 106 L50 97 Z" fill={p.g('#2b6154')} />
-      <Head g={p.g} face="soft" skin={p.t('#f3d7c7')} shade={p.t('#d0a492')} neck={6.2} />
-      <Features {...p} iris="#3f8f6c" hair="#1f1a20" shade="#c49684" brow={1.5} lash lips="#a52f45" mouthY={59.4} />
-      <Path d="M50 15 C37 15 29 27 30 48 C30 66 31 78 27 92 C35 90 37 78 35.4 62 C34 48 40 36 50 23 Z M50 15 C63 15 71 27 70 48 C70 66 69 78 73 92 C65 90 63 78 64.6 62 C66 48 60 36 50 23 Z" fill={p.g('#221f29')} />
-      <Path d="M46 20 Q34 31 33 50 M54 20 Q66 31 67 50" stroke="#4c475c" strokeWidth="1.3" fill="none" strokeLinecap="round" />
-      <Path d="M44.6 84 Q50 89 55.4 84" stroke="#d9b65a" strokeWidth="0.8" fill="none" /><Circle cx="50" cy="87.6" r="1.4" fill={p.g('#49b58c')} />
-    </G>
-  ) },
+  // Redragon: czerwony smok z rogami, łuskami i dymem z nozdrzy.
+  jezynka: { bg: '#4a1c22', render: ({ blink, talk, mood, g }) => {
+    const open = mood === 'shocked' ? 5 : mood === 'smug' || mood === 'happy' ? 2.4 : 3.6;
+    const jaw = talk || mood === 'shocked' ? 5 : 0;
+    const brow = mood === 'shocked' ? -2.5 : mood === 'sad' ? 1.5 : 0;
+    return (
+      <G>
+        <Path d="M-4 106 C0 80 8 60 2 34 C16 44 24 58 28 78 Z M104 106 C100 80 92 60 98 34 C84 44 76 58 72 78 Z" fill={g('#5d141b')} />
+        <Path d="M4 40 Q14 62 18 92 M96 40 Q86 62 82 92" stroke="#8f2a2c" strokeWidth="1.4" fill="none" />
+        <Path d="M22 106 C24 84 32 72 36 58 L64 58 C68 72 76 84 78 106 Z" fill={g('#9c1f24')} />
+        <Path d="M38 106 C38 90 41 80 44 72 L56 72 C59 80 62 90 62 106 Z" fill={g('#e0a457')} />
+        <Path d="M42 82 Q50 86 58 82 M40 90 Q50 95 60 90 M39 98 Q50 104 61 98" stroke="#a86a2c" strokeWidth="1.3" fill="none" />
+        <Path d="M36 30 C26 26 20 16 23 1 C29 12 36 16 45 22 Z M64 30 C74 26 80 16 77 1 C71 12 64 16 55 22 Z" fill={g('#d8c49c')} />
+        <Path d="M25 11 q4 1 6 -1 M28 18 q5 0 7 -3 M75 11 q-4 1 -6 -1 M72 18 q-5 0 -7 -3" stroke="#8f7850" strokeWidth="1" fill="none" />
+        <Path d="M31 40 L15 33 L23 45 L14 49 L27 54 L22 62 L35 58 Z M69 40 L85 33 L77 45 L86 49 L73 54 L78 62 L65 58 Z" fill={g('#7c171d')} />
+        <G transform={`translate(0 ${jaw})`}>
+          <Path d="M37 60 Q50 66 63 60 L59 73 Q50 80 41 73 Z" fill={g('#8f1b20')} />
+          {jaw > 0 && <Path d="M40 58 Q50 62 60 58 L57 68 Q50 72 43 68 Z" fill="#3a0a0c" />}
+          {jaw > 0 && <Path d="M45 67 Q50 61 55 67 Q50 70 45 67 Z" fill="#e2574c" />}
+        </G>
+        <Path d="M50 14 C60 15 70 25 70 39 C70 48 65 52 63 60 C61 67 56 69 50 69 C44 69 39 67 37 60 C35 52 30 48 30 39 C30 25 40 15 50 14 Z" fill={g('#c8282b')} />
+        <Path d="M60 18 C70 26 70 38 66 48 C62 54 62 66 51 69 C58 69 62 66 63 60 C65 52 70 48 70 39 C70 29 66 22 60 18 Z" fill="#5d0f14" opacity="0.5" />
+        <Path d="M50 10 L54 19 L50 26 L46 19 Z M50 23 L53.4 30 L50 37 L46.6 30 Z" fill={g('#7c171d')} />
+        <Path d="M36 27 q3 -3 6 0 M58 27 q3 -3 6 0 M33.6 33 q2.6 -2.6 5 0 M61.4 33 q2.6 -2.6 5 0 M45 47 q5 -3 10 0 M45.6 51 q4.4 -2.6 8.8 0" stroke="#7c171d" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+        {[40, 60].map((x) => {
+          const s = x < 50 ? 1 : -1;
+          return (
+            <G key={x}>
+              <Ellipse cx={x} cy="41" rx="6.6" ry="5" fill="#4a0b10" opacity="0.7" />
+              {blink ? <Path d={`M${x - 5 * s} 39.6 Q${x} 43 ${x + 5 * s} 43`} stroke="#2a0508" strokeWidth="1.8" fill="none" strokeLinecap="round" /> : (
+                <G>
+                  <Path d={`M${x - 5.4 * s} 39.4 Q${x} ${41 - open} ${x + 5 * s} 43 Q${x - s} ${42 + open} ${x - 5.4 * s} 39.4 Z`} fill={g('#ffc531')} />
+                  <Ellipse cx={x + (mood === 'thinking' ? 1 : 0)} cy="41.2" rx={mood === 'shocked' ? 0.7 : 1.1} ry={Math.min(3, open * 0.8)} fill="#1a0507" />
+                  <Circle cx={x - 1.6} cy="40" r="0.7" fill="#fff" />
+                </G>
+              )}
+              <Path d={`M${x - 8 * s} ${34.6 + brow} L${x + 6.4 * s} ${39.4 + brow} L${x + 4 * s} ${35 + brow} Z`} fill={g('#7c171d')} />
+            </G>
+          );
+        })}
+        <Path d="M41.6 56.6 Q44 53.6 46.6 57 Q44 58.6 41.6 56.6 Z M58.4 56.6 Q56 53.6 53.4 57 Q56 58.6 58.4 56.6 Z" fill="#2a0508" />
+        <Path d={mood === 'sad' ? 'M39 66 Q50 60 61 66' : mood === 'smug' ? 'M39 62 Q50 67 62 60' : 'M38.6 62 Q50 67.6 61.4 62'} stroke="#4a0b10" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        <Path d="M41 63.4 l1.6 5 l2 -3.8 Z M59 63.4 l-1.6 5 l-2 -3.8 Z" fill="#fff6e2" />
+        {(mood === 'smug' || mood === 'happy' || mood === 'thinking') && <Path d="M40 54 q-6 -3 -4 -8 q-5 -3 -2 -8 M60 54 q6 -3 4 -8 q5 -3 2 -8" stroke="#e8e0dc" strokeWidth="1.8" fill="none" strokeLinecap="round" opacity="0.45" />}
+      </G>
+    );
+  } },
 
-  // Rex Bluff: uliczny gracz i kanciarz, kapelusz, kilkudniowy zarost, złoty ząb, koszula w karty.
-  zgrzyt: { bg: '#5c2f27', render: (p) => (
-    <G>
-      <Path d="M10 106 C12 88 28 81 42 77 L58 77 C72 81 88 88 90 106 Z" fill={p.g('#8f1f2b')} />
-      <Path d="M42 77 L50 99 L58 77 Z" fill={p.g('#d6a179')} />
-      <Path d="M42 76 L32 83 L46 97 L50 97 Z M58 76 L68 83 L54 97 L50 97 Z" fill={p.g('#b02c39')} />
-      <Path d="M22 95 l3 -4 l3 4 l-3 4 Z M74 92 l3 -4 l3 4 l-3 4 Z M33 102 l2 -3 l2 3 l-2 3 Z" fill={p.g('#f2d9a0')} />
-      <Path d="M44 80 Q50 95 56 80" stroke="#e3b94b" strokeWidth="1.6" fill="none" />
-      <Path d="M32 34 L31 49 L35 47 L35 32 Z M68 34 L69 49 L65 47 L65 32 Z" fill={p.g('#2a1b15')} />
-      <Head g={p.g} face="oval" skin={p.t('#dca981')} shade={p.t('#b27a55')} />
-      <Path d="M33.6 50 C36 64 43 70 50 71 C57 70 64 64 66.4 50 C63 57 58 56.6 50 56.4 C42 56.6 37 57 33.6 50 Z" fill={p.g('#4a3026')} opacity="0.38" />
-      <Features {...p} iris="#6a4a26" hair="#2a1b15" shade="#a56f4c" brow={2.3} lips="#86463a" />
-      {p.mood === 'happy' && <Rect x="51.6" y="60" width="2" height="2.2" fill={p.g('#e8b93a')} />}
-      <Path d="M34 32 C32 12 40 9 46 11 Q50 13 54 11 C61 9 69 12 66 32 Z" fill={p.g('#3a3430')} />
-      <Path d="M33.6 27 Q50 33 66.4 27 L66.6 32 Q50 38 33.4 32 Z" fill={p.g('#b02c39')} />
-      <Path d="M20 33 Q34 29 50 33 Q66 29 80 33 Q68 41 50 38 Q32 41 20 33 Z" fill={p.g('#2c2724')} />
-    </G>
-  ) },
+  // Claude: robot-czatbot z ekranem zamiast twarzy.
+  zgrzyt: { bg: '#33415a', render: ({ blink, talk, mood, g }) => {
+    const accent = '#e8834f', dark = '#171314', glow = '#ffc79a';
+    const eyeY = mood === 'sad' ? 47 : 45;
+    return (
+      <G>
+        {/* bierki w tle — jedna stoi na złym polu */}
+        <Path d="M6 30 a6 6 0 1 1 12 0 l2 12 h-16 Z" fill={g('#43536f')} />
+        <Path d="M82 60 l4 -14 l6 6 l2 -8 l4 16 Z" fill={g('#43536f')} />
+        {/* tułów */}
+        <Path d="M20 106 C21 88 33 79 50 79 C67 79 79 88 80 106 Z" fill={g('#d5dde2')} />
+        <Rect x="40" y="86" width="20" height="12" rx="3" fill={dark} />
+        <Path d="M43 92 h4 M49 92 h8" stroke={accent} strokeWidth="1.8" strokeLinecap="round" />
+        <Rect x="45" y="70" width="10" height="10" fill={g('#9fb3ab')} />
+        {/* antena */}
+        <Line x1="50" y1="22" x2="50" y2="12" stroke="#9fb3ab" strokeWidth="2.2" />
+        <Circle cx="50" cy="10" r="3.6" fill={mood === 'thinking' ? '#ffd166' : accent} />
+        {/* uszy-głośniki */}
+        <Rect x="19" y="38" width="8" height="18" rx="3" fill={g('#9fb3ab')} />
+        <Rect x="73" y="38" width="8" height="18" rx="3" fill={g('#9fb3ab')} />
+        {/* głowa i ekran */}
+        <Rect x="24" y="22" width="52" height="50" rx="14" fill={g('#d5dde2')} />
+        <Rect x="30" y="30" width="40" height="34" rx="9" fill={dark} />
+        {blink ? (
+          <Path d="M36 46 h9 M55 46 h9" stroke={glow} strokeWidth="2.6" strokeLinecap="round" />
+        ) : mood === 'happy' || mood === 'smug' ? (
+          <Path d="M36 47 Q40.5 40 45 47 M55 47 Q59.5 40 64 47" stroke={glow} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+        ) : mood === 'shocked' ? (
+          <G>
+            <Circle cx="40.5" cy="45" r="4.4" fill="none" stroke={glow} strokeWidth="2.2" />
+            <Circle cx="59.5" cy="45" r="4.4" fill="none" stroke={glow} strokeWidth="2.2" />
+          </G>
+        ) : (
+          <G>
+            <Rect x="37" y={eyeY - 4} width="7" height="8" rx="2" fill={glow} />
+            <Rect x="56" y={eyeY - 4} width="7" height="8" rx="2" fill={glow} />
+          </G>
+        )}
+        {mood === 'sad' && <Path d="M36 40 l8 2.5 M64 40 l-8 2.5" stroke={glow} strokeWidth="1.8" strokeLinecap="round" />}
+        {talk ? (
+          <Rect x="44" y="53" width="12" height="6" rx="2" fill={glow} />
+        ) : mood === 'thinking' ? (
+          <Path d="M43 56 h2 M49 56 h2 M55 56 h2" stroke={glow} strokeWidth="2.4" strokeLinecap="round" />
+        ) : (
+          <Path d="M43 55 Q50 59 57 55" stroke={glow} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        )}
+      </G>
+    );
+  } },
 };
 
 // Postać "mówi" przez chwilę po każdej nowej wypowiedzi (dłuższy tekst = dłużej).

@@ -1,4 +1,4 @@
-// Lekcje od zera z Ivy: jak chodzą bierki, bicie, roszada, bicie w przelocie, szach, mat i pat.
+// Lekcje od zera z Redragonem: jak chodzą bierki, bicie, roszada, bicie w przelocie, szach, mat i pat.
 // Typy kroków:
 //  stars — zbierz gwiazdki swoją bierką (czarne się nie ruszają, cały czas Twój ruch),
 //  goal  — zrób ruch spełniający warunek (np. roszada); zły ruch jest cofany,
@@ -115,7 +115,7 @@ export const LESSONS = [
   },
 ];
 
-const PRAISE = ['Bardzo dobrze.', 'Czysta robota.', 'Super! Masz bystre oko.', 'Pięknie. Tak trzymaj.', 'Tak jest! Jestem z Ciebie dumna.'];
+const PRAISE = ['Bardzo dobrze.', 'Czysta robota.', 'Super! Masz bystre oko.', 'Pięknie. Tak trzymaj.', 'Tak jest! Jestem z Ciebie dumny.'];
 
 const freshState = (fen) => C.fromFEN(fen);
 
@@ -146,7 +146,7 @@ export default function Lessons({ theme, onBack }) {
   }
   const count = LESSONS.filter((l) => done[l.id]).length;
   return (
-    <Page title="🎓 Lekcje z Ivy" onBack={onBack}>
+    <Page title="🐉 Lekcje z Redragonem" onBack={onBack}>
       <CoachSays coach={jezynka} text={count === LESSONS.length ? 'Wszystkie lekcje zaliczone! Teraz możesz zagrać ze mną. Uprzedzam: nie daję forów.' : 'Dzień dobry! Nauczę Cię szachów od zera. Zacznij od pierwszej lekcji, krok po kroku i bez pośpiechu.'} />
       <Text style={T.muted}>Ukończone: {count} / {LESSONS.length}</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>

@@ -4,7 +4,7 @@ Darmowe szachy w przeglądarce: bez reklam i bez instalowania.
 
 ## Co jest w grze
 - Gra z komputerem (8 poziomów) i we dwóch na jednym urządzeniu, także w wariantach
-- Siedem postaci z własnym stylem, debiutami i komentarzami: Victor Hale, Cosmo Reyes, Gregor Stone, Nina Volt, Edmund Crane, Ivy Blackwood i Rex Bluff
+- Siedem postaci z własnym stylem, debiutami i komentarzami: Tom, Cosmo, Ben, Nina, Henry, Redragon i Claude
 - Kampania, turniej, pojedynki postaci, osiągnięcia
 - Lekcje od zera, zadania, Puzzle Rush, zadanie dnia, trening debiutów, słynne partie
 - Analiza partii silnikiem Stockfish
@@ -30,10 +30,10 @@ Gotowa strona jest w folderze `site/`.
 
 ## Nagrania głosów
 1. Wrzuć pliki do `assets/voices/` pod nazwą `<postać>_<sytuacja>_<numer>.mp3`, np. `jezynka_greet_1.mp3`.
-   Postacie: `puchacz` (Victor Hale), `kosmo` (Cosmo Reyes), `borzymir` (Gregor Stone), `blysk` (Nina Volt), `kasjan` (Edmund Crane), `jezynka` (Ivy Blackwood), `zgrzyt` (Rex Bluff).
+   Postacie: `puchacz` (Tom), `kosmo` (Cosmo), `borzymir` (Ben), `blysk` (Nina), `kasjan` (Henry), `jezynka` (Redragon), `zgrzyt` (Claude).
 2. Uruchom `node scripts/make-voices.mjs`. Skrypt utworzy też listy kwestii do nagrania.
 
-Postać bez nagrań mówi syntezatorem przeglądarki. Do publicznej wersji dodawaj tylko własne głosy albo takie, na które masz zgodę.
+Głosy Toma, Bena, Niny, Henry’ego, Redragona i Claude’a pochodzą z [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Postać bez nagrań mówi syntezatorem przeglądarki. Do publicznej wersji dodawaj tylko własne głosy albo takie, na które masz zgodę.
 
 ## Konta graczy (kod z e-maila)
 Logowanie jest wyłączone, dopóki `src/cloudConfig.js` jest pusty. Żeby je włączyć:
