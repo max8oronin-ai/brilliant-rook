@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { View, Pressable, StyleSheet, useWindowDimensions, Modal, ScrollView, StatusBar, Platform, TextInput, ActivityIndicator } from 'react-native';
+import { View, Image, Pressable, StyleSheet, useWindowDimensions, Modal, ScrollView, StatusBar, Platform, TextInput, ActivityIndicator } from 'react-native';
 import Text from './src/TText';
 import { setLang, tr } from './src/i18n';
 import { disableZoom } from './src/noZoom';
@@ -374,8 +374,8 @@ function Main() {
 function Logo() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-      <View style={styles.logoBox}><Piece type="R" color="w" size={34} /></View>
-      <Text noTr style={styles.logoText}>Brilliant Rook<Text noTr style={{ color: '#1fc7b6' }}>!!</Text></Text>
+      <Image source={require('./assets/logo.png')} style={styles.logoBox} />
+      <Text noTr style={styles.logoText}>Brilliant Rook<Text noTr style={{ color: '#ffd34d' }}>!!</Text></Text>
     </View>
   );
 }
@@ -1834,7 +1834,7 @@ const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 40, alignItems: 'center' },
   homeInner: { width: '100%', maxWidth: 760 },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  logoBox: { width: 46, height: 46, borderRadius: 14, backgroundColor: UI.accent, alignItems: 'center', justifyContent: 'center' },
+  logoBox: { width: 50, height: 50 },
   logoText: { color: UI.text, fontSize: 26, fontWeight: '800', letterSpacing: 0.5 },
   hero: { color: UI.text, fontSize: 34, fontWeight: '800', marginTop: 28, marginBottom: 12 },
   badge: { backgroundColor: UI.accentDark, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 },

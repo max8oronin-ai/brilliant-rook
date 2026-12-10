@@ -1,6 +1,6 @@
 // Bramka logowania: e-mail → kod z wiadomości → gra. Bez ustawionej chmury (cloudConfig.js) przepuszcza od razu.
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { View, Pressable, TextInput, ActivityIndicator, StyleSheet, ScrollView } from 'react-native';
+import { View, Image, Pressable, TextInput, ActivityIndicator, StyleSheet, ScrollView } from 'react-native';
 import Text from './TText';
 import { UI } from './theme';
 import { LANGS, setLang, tr } from './i18n';
@@ -81,7 +81,10 @@ function Login({ onDone }) {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: UI.bg }} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
       <View style={styles.box}>
-        <Text noTr style={styles.logo}>♜ Brilliant Rook</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Image source={require('../assets/logo.png')} style={{ width: 50, height: 50 }} />
+          <Text noTr style={styles.logo}>Brilliant Rook<Text noTr style={{ color: '#ffd34d' }}>!!</Text></Text>
+        </View>
         <Text style={styles.title}>{sent ? 'Wpisz kod' : 'Zaloguj się'}</Text>
         <Text style={styles.muted}>{sent ? 'Kod został wysłany na adres:' : 'Podaj e-mail, a wyślemy Ci kod. Bez hasła. Twoje postępy zapiszą się na koncie.'}</Text>
         {sent && <Text noTr style={styles.mail}>{mail}</Text>}
@@ -150,7 +153,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, backgroundColor: UI.bg, alignItems: 'center', justifyContent: 'center' },
   page: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 16 },
   box: { width: '100%', maxWidth: 400, backgroundColor: UI.card, borderRadius: 20, borderWidth: 1, borderColor: UI.border, padding: 24, gap: 12 },
-  logo: { color: UI.accent, fontSize: 20, fontWeight: '900' },
+  logo: { color: UI.text, fontSize: 20, fontWeight: '900' },
   title: { color: UI.text, fontSize: 28, fontWeight: '800' },
   muted: { color: UI.muted, fontSize: 14, lineHeight: 20 },
   mail: { color: UI.text, fontSize: 15, fontWeight: '800' },
