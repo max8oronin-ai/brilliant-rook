@@ -14,7 +14,8 @@ execSync('npx expo export --platform web --output-dir site --clear', { cwd: root
 
 // Ścieżki względne, żeby gra działała też w podfolderze (np. nazwa.github.io/brilliant-rook/).
 const html = path.join(out, 'index.html');
-fs.writeFileSync(html, fs.readFileSync(html, 'utf8').replace(/(src|href)="\/(?!\/)/g, '$1="./'));
+fs.writeFileSync(html, fs.readFileSync(html, 'utf8').replace(/(src|href)="\/(?!\/)/g, '$1="./')
+  .replace('</head>', '<link rel="apple-touch-icon" href="./apple-touch-icon.png"/><meta name="theme-color" content="#0f1115"/></head>'));
 const jsDir = path.join(out, '_expo', 'static', 'js', 'web');
 let changed = 0;
 for (const f of fs.readdirSync(jsDir).filter((x) => x.endsWith('.js'))) {

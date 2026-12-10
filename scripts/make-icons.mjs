@@ -29,4 +29,5 @@ render('icon.png', 1024);
 render('adaptive-icon.png', 1024, { view: '-90 -110 720 720', bare: true });
 render('splash.png', 1024, { bare: true });
 render('favicon.png', 256, { view: CLOSE, radius: 22 });
+render('../public/apple-touch-icon.png', 180); // ekran początkowy iPhone'a
 render('logo.png', 256, { view: CLOSE, radius: 26 });

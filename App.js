@@ -372,10 +372,12 @@ function Main() {
 /* ---------------------------- EKRAN GŁÓWNY ---------------------------- */
 
 function Logo() {
+  const { width } = useWindowDimensions();
+  const small = width < 480; // telefon: nazwa i przyciski muszą się zmieścić w jednym rzędzie
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-      <Image source={require('./assets/logo.png')} style={styles.logoBox} />
-      <Text noTr style={styles.logoText}>Brilliant Rook<Text noTr style={{ color: '#ffd34d' }}>!!</Text></Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: small ? 8 : 10, flexShrink: 1 }}>
+      <Image source={require('./assets/logo.png')} style={[styles.logoBox, small && { width: 40, height: 40 }]} />
+      <Text noTr numberOfLines={1} style={[styles.logoText, small && { fontSize: width < 360 ? 17 : 21, letterSpacing: 0 }]}>Brilliant Rook<Text noTr style={{ color: '#ffd34d' }}>!!</Text></Text>
     </View>
   );
 }
@@ -505,10 +507,10 @@ function Home({ tc, setTc, theme, onSettings, user, onPlay, onOnline, onLogin, o
         <View style={styles.rowBetween}>
           <Logo />
           <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-            <Pressable onPress={user || !Net.ONLINE ? onProfile : onLogin} style={styles.pill}>
-              <Text style={styles.pillText} numberOfLines={1}>👤 {user ? user.username : Net.ONLINE ? 'Zaloguj' : 'Profil'}</Text>
+            <Pressable onPress={user || !Net.ONLINE ? onProfile : onLogin} aria-label={tr('Profil')} style={[styles.pill, width < 480 && { paddingHorizontal: 11 }]}>
+              {width < 480 ? <Text style={{ fontSize: 17 }}>👤</Text> : <Text style={styles.pillText} numberOfLines={1}>👤 {user ? user.username : Net.ONLINE ? 'Zaloguj' : 'Profil'}</Text>}
             </Pressable>
-            <Pressable onPress={onSettings} style={[styles.pill, { paddingHorizontal: 11 }]}><Text style={{ fontSize: 17 }}>⚙️</Text></Pressable>
+            <Pressable onPress={onSettings} aria-label={tr('Ustawienia')} style={[styles.pill, { paddingHorizontal: 11 }]}><Text style={{ fontSize: 17 }}>⚙️</Text></Pressable>
           </View>
         </View>
 

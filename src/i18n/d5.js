@@ -1,5 +1,6 @@
 // Logowanie i konto.
 export default {
+  'Ustawienia': ['Settings', 'Настройки'],
   '{0} · ~{1}': ['{0} · ~{1}', '{0} · ~{1}'],
   '{0} · ~{1} · {2}': ['{0} · ~{1} · {2}', '{0} · ~{1} · {2}'],
   'Wpisz kod': ['Enter the code', 'Введи код'],
