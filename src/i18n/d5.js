@@ -52,4 +52,16 @@ export default {
   'zaprasza:': ['invites you:', 'приглашает:'],
   '{0} · {1} {2} · grasz {3}': ['{0} · {1} {2} · you play {3}', '{0} · {1} {2} · ты играешь {3}'],
   'Zaproszenie jest ważne 30 minut. Wyślij link i wróć tutaj: po dołączeniu znajomego masz 3 minuty na pierwszy ruch.': ['The invitation is valid for 30 minutes. Send the link and come back here: once your friend joins, you have 3 minutes for the first move.', 'Приглашение действует 30 минут. Отправь ссылку и вернись сюда: когда друг присоединится, на первый ход будет 3 минуты.'],
+  // Ranking znajomych.
+  '🏆 Ranking znajomych': ['🏆 Friends ranking', '🏆 Рейтинг друзей'],
+  '🏆 Ranking znajomych ›': ['🏆 Friends ranking ›', '🏆 Рейтинг друзей ›'],
+  'Znajomi': ['Friends', 'Друзья'],
+  'ranking': ['ranking', 'рейтинг'],
+  'Ty i wszyscy, z którymi grałeś przez link. Wygrana to 1 punkt, remis ½. Liczą się wszystkie partie Twoich znajomych ze znajomymi.': ['You and everyone you played by link. A win is 1 point, a draw ½. All games your friends played with their friends count.', 'Ты и все, с кем ты играл по ссылке. Победа — 1 очко, ничья — ½. Считаются все партии твоих друзей с их друзьями.'],
+  'Spróbuj ponownie': ['Try again', 'Попробуй снова'],
+  'Ty z nim:': ['You vs them:', 'Ты с ним:'],
+  '{0} partii': ['{0} games', 'партий: {0}'],
+  'Nie masz jeszcze rywali. Zaproś kogoś do partii!': ["You don't have any rivals yet. Invite someone to a game!", 'У тебя пока нет соперников. Пригласи кого-нибудь сыграть!'],
+  '🤝 Zagraj ze znajomym': ['🤝 Play a friend', '🤝 Сыграть с другом'],
+  'W = wygrane, R = remisy, P = przegrane. Partie anulowane się nie liczą.': ['W = wins, D = draws, L = losses. Cancelled games do not count.', 'В = победы, Н = ничьи, П = поражения. Отменённые партии не считаются.'],
 };

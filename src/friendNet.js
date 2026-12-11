@@ -193,7 +193,7 @@ function makeSocket() {
     const text = `${from}.${to}.${promo || ''}`;
     const next = replay({ ...cur, moves: [...cur.moves, text] }, rep);
     if (next.bad) { fire('game:state', view({ reset: true })); return; }
-    const body = { p_id: id, p_ply: ply, p_move: text, p_over: !!next.status, p_bare: bareSides(next.state.board) };
+    const body = { p_id: id, p_ply: ply, p_move: text, p_over: !!next.status, p_win: next.status ? next.status.result !== '½-½' : null, p_bare: bareSides(next.state.board) };
     while (alive && cur && cur.id === id) {
       try {
         const o = await rpc('game_move', body);

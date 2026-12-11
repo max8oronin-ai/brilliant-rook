@@ -20,7 +20,7 @@ const inviteLink = (code) => {
 };
 const canShare = typeof navigator !== 'undefined' && !!navigator.share;
 
-export default function Friend({ user, timeControls, joinCode, onBack }) {
+export default function Friend({ user, timeControls, joinCode, onBack, onRanking }) {
   const [tab, setTab] = useState(joinCode ? 'join' : 'create');
   const [tc, setTc] = useState('5+0');
   const [variant, setVariant] = useState('standard');
@@ -154,6 +154,7 @@ export default function Friend({ user, timeControls, joinCode, onBack }) {
         </View>
       )}
       <Text style={styles.muted}>Zalogowany jako {user.username}.</Text>
+      {Net.FRIEND && onRanking && <Pressable onPress={onRanking}><Text style={styles.rankLink}>🏆 Ranking znajomych ›</Text></Pressable>}
     </Page>
   );
 }
@@ -180,6 +181,7 @@ const styles = StyleSheet.create({
   text: { color: UI.text, fontSize: 14 },
   muted: { color: UI.muted, fontSize: 12 },
   error: { color: UI.danger, fontWeight: '700' },
+  rankLink: { color: UI.gold, fontWeight: '800', fontSize: 15 },
   code: { color: UI.gold, fontSize: 48, fontWeight: '900', letterSpacing: 8, marginVertical: 4 },
   linkBox: { alignSelf: 'stretch', backgroundColor: UI.card2, borderRadius: 12, padding: 12, marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 10 },
   link: { color: UI.blue, flex: 1, fontSize: 13 },

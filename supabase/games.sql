@@ -20,7 +20,7 @@ create table if not exists public.games (
   seen_guest timestamptz not null default now(),
   draw_offer text,
   bare text not null default '',    -- kto ma samego króla: w, b, wb
-  result text,                      -- w | b | draw | aborted | board (koniec na planszy)
+  result text,                      -- w | b | draw | aborted | board (koniec na planszy, zwycięzca nieznany — stara wersja gry)
   reason text,
   ver int not null default 1,
   created timestamptz not null default now()
@@ -114,7 +114,10 @@ begin
   perform pg_advisory_xact_lock(hashtextextended(me::text, 0));
   g := public.game_active(me);
   if g.id is not null then return jsonb_build_object('error', 'busy'); end if;
-  delete from public.games where (host = me and guest is null) or created < now() - interval '2 days';
+  -- Skończone partie zostają (ranking znajomych), resztę sprzątamy.
+  delete from public.games where (host = me and guest is null)
+    or (created < now() - interval '2 days' and (result is null or result not in ('w', 'b', 'draw')))
+    or created < now() - interval '2 years';
   ms := split_part(p_tc, '+', 1)::int * 60000;
   loop
     select string_agg(substr('ABCDEFGHJKLMNPQRSTUVWXYZ23456789', 1 + floor(random() * 32)::int, 1), '') into c from generate_series(1, 5);
@@ -188,7 +191,8 @@ begin
 end $$;
 
 -- Ruch. p_ply = ile ruchów było przed nim (powtórzone wysłanie nic nie psuje).
-create or replace function public.game_move(p_id uuid, p_ply int, p_move text, p_over boolean, p_bare text) returns jsonb
+-- p_over: partia skończyła się tym ruchem; p_win: wygrał ruszający (false = remis).
+create or replace function public.game_move(p_id uuid, p_ply int, p_move text, p_over boolean, p_bare text, p_win boolean) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := auth.uid();
@@ -215,12 +219,51 @@ begin
   end if;
   update public.games set moves = moves || p_move, clock_w = g.clock_w, clock_b = g.clock_b, last_ts = clock_timestamp(), draw_offer = null,
     bare = case when p_bare in ('w', 'b', 'wb') then p_bare else '' end,
-    result = case when p_over then 'board' end, ver = ver + 1,
+    result = case when p_over then (case when p_win is null then 'board' when p_win then mine else 'draw' end) end, ver = ver + 1,
     seen_host = case when host = me then clock_timestamp() else seen_host end,
     seen_guest = case when guest = me then clock_timestamp() else seen_guest end
     where id = g.id returning * into g;
   return public.game_out(g, me);
 end $$;
+
+-- Dla starszej wersji gry, która nie podaje zwycięzcy.
+create or replace function public.game_move(p_id uuid, p_ply int, p_move text, p_over boolean, p_bare text) returns jsonb
+language sql security definer set search_path = '' as $$
+  select public.game_move(p_id, p_ply, p_move, p_over, p_bare, null);
+$$;
+
+-- Ranking znajomych: Ty i każdy, z kim grałeś. Punkty (wygrana 1, remis ½) ze wszystkich ich partii ze znajomymi,
+-- do tego Twój bilans z każdym z nich. Nazwa z ostatniej partii.
+create or replace function public.friends_ranking() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  with done as (
+    select host, guest, host_name, guest_name, created,
+      case when result = 'draw' then 0.5 when result = color then 1 else 0 end as host_pts
+    from public.games where guest is not null and result in ('w', 'b', 'draw')
+  ), seats as (
+    select host as uid, guest as opp, host_name as name, host_pts as pts, created from done
+    union all
+    select guest, host, guest_name, 1 - host_pts, created from done
+  ), people as (
+    select auth.uid() as uid
+    union
+    select opp from seats where uid = auth.uid()
+  )
+  select coalesce(jsonb_agg(row order by (row ->> 'pts')::numeric desc, (row ->> 'games')::int desc), '[]'::jsonb) from (
+    select jsonb_build_object(
+      'me', p.uid = auth.uid(),
+      'name', (array_agg(s.name order by s.created desc))[1],
+      'pts', coalesce(sum(s.pts), 0), 'games', count(s.uid),
+      'w', count(*) filter (where s.pts = 1), 'd', count(*) filter (where s.pts = 0.5), 'l', count(*) filter (where s.pts = 0),
+      -- Twój bilans z tą osobą: wygrane, remisy, przegrane
+      'vs', case when p.uid <> auth.uid() then jsonb_build_array(
+        count(*) filter (where s.opp = auth.uid() and s.pts = 0), count(*) filter (where s.opp = auth.uid() and s.pts = 0.5),
+        count(*) filter (where s.opp = auth.uid() and s.pts = 1)) end) as row
+    from people p left join seats s on s.uid = p.uid
+    where p.uid is not null
+    group by p.uid
+  ) t;
+$$;
 
 -- resign | draw (propozycja albo zgoda) | decline | cancel (zaproszenie)
 create or replace function public.game_act(p_id uuid, p_act text) returns jsonb
@@ -257,6 +300,6 @@ end $$;
 -- Funkcje pomocnicze tylko dla bazy, reszta tylko dla zalogowanych.
 revoke all on function public.game_name(text), public.game_tick(public.games, uuid), public.game_out(public.games, uuid), public.game_active(uuid) from public, anon, authenticated;
 revoke all on function public.game_create(text, text, text, int, text), public.game_info(text), public.game_join(text, text), public.game_state(uuid, int),
-  public.game_move(uuid, int, text, boolean, text), public.game_act(uuid, text) from public, anon;
+  public.game_move(uuid, int, text, boolean, text), public.game_move(uuid, int, text, boolean, text, boolean), public.game_act(uuid, text), public.friends_ranking() from public, anon;
 grant execute on function public.game_create(text, text, text, int, text), public.game_info(text), public.game_join(text, text), public.game_state(uuid, int),
-  public.game_move(uuid, int, text, boolean, text), public.game_act(uuid, text) to authenticated;
+  public.game_move(uuid, int, text, boolean, text), public.game_move(uuid, int, text, boolean, text, boolean), public.game_act(uuid, text), public.friends_ranking() to authenticated;

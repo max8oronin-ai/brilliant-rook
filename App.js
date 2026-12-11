@@ -29,6 +29,7 @@ import { useMoveGrades } from './src/moveGrades';
 import Campaign from './src/Campaign';
 import BotDuel from './src/BotDuel';
 import Friend from './src/Friend';
+import FriendsRanking from './src/FriendsRanking';
 import AchievementsScreen from './src/AchievementsScreen';
 import { STAGES, recordStage, loadDaily } from './src/progress';
 import { checkNewAchievements } from './src/achievements';
@@ -217,7 +218,7 @@ function Main() {
       game: 'home', campaign: 'home', campaignGame: 'campaign', tournament: 'home', tournamentGame: 'tournament',
       mistakes: 'home', famous: 'home', lessons: 'home', duel: 'home', friend: 'home', daily: 'home', achievements: 'home',
       bot: bot && bot.coach ? 'coach' : 'home', coaches: 'home', coach: 'coaches', puzzles: 'home', rush: 'puzzles',
-      analysis: (analysis && analysis.back) || 'home', online: 'home', auth: 'home', leaderboard: 'home',
+      analysis: (analysis && analysis.back) || 'home', online: 'home', auth: 'home', leaderboard: 'home', friends: 'home',
       openings: 'home', profile: 'home', settings: 'home',
     };
     setBackHandler(() => {
@@ -308,7 +309,7 @@ function Main() {
       {screen === 'lessons' && <Lessons theme={theme} onBack={() => setScreen('home')} />}
       {screen === 'duel' && <BotDuel theme={theme} onBack={() => setScreen('home')} onAnalyze={openAnalysis} />}
       {screen === 'friend' && player && (
-        <Friend user={player} timeControls={TIME_CONTROLS.filter((t) => t.base > 0)} joinCode={joinCode} onBack={() => { setJoinCode(null); setScreen('home'); }} />
+        <Friend user={player} timeControls={TIME_CONTROLS.filter((t) => t.base > 0)} joinCode={joinCode} onBack={() => { setJoinCode(null); setScreen('home'); }} onRanking={() => { setJoinCode(null); setScreen('friends'); }} />
       )}
       {screen === 'daily' && <Puzzles daily user={user} theme={theme} onBack={() => setScreen('home')} />}
       {screen === 'achievements' && <AchievementsScreen onBack={() => setScreen('home')} />}
@@ -363,6 +364,7 @@ function Main() {
           }}
         />
       )}
+      {screen === 'friends' && <FriendsRanking onBack={() => setScreen('home')} onPlay={() => openFriend(null)} />}
       {screen === 'leaderboard' && <Leaderboard user={user} onBack={() => setScreen('home')} />}
       {screen === 'openings' && <OpeningTrainer theme={theme} onBack={() => setScreen('home')} />}
       {screen === 'profile' && (
@@ -575,6 +577,7 @@ function Home({ tc, setTc, theme, onSettings, user, onPlay, onOnline, onLogin, o
           <Tile w={tw} icon="👤" label="Profil" color={UI.blue} onPress={onProfile} />
           <Tile w={tw} icon="🏅" label="Osiągnięcia" color={UI.gold} onPress={onAchievements} />
           {Net.ONLINE && <Tile w={tw} icon="📊" label="Ranking" color={UI.accent} onPress={user ? onLeaderboard : onLogin} />}
+          {Net.FRIEND && <Tile w={tw} icon="🏆" label="Znajomi" sub="ranking" color={UI.accent} onPress={() => onOpen('friends')} />}
           <Tile w={tw} icon={theme.icon || '⚙️'} label="Wygląd" sub={theme.name} color="#9aa3b5" onPress={onSettings} />
         </View>
 
